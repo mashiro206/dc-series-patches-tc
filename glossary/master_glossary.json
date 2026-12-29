@@ -1,0 +1,5176 @@
+{
+  "schema_version": "3.0-hub-master",
+  "inherits": null,
+  "series_scope": [
+    "D.C.",
+    "D.C.II",
+    "D.C.III"
+  ],
+  "meta": {
+    "name": "D.C. Series zh-TW Master Glossary",
+    "baseline_version": "2.2-locked",
+    "baseline_game": "D.C.II P.C.",
+    "baseline_source": "<dc2_pc_baseline>/glossary.json",
+    "encoding_default": "CP936-with-Trad",
+    "locked_by": "user (post single-file HARD GATE)",
+    "description": "D.C. 系列跨作品共用繁體中文鎖定詞表與字形規則基準層。各作品不得複製本檔規則，而應透過 games/<game_id>/glossary_override.json 繼承並僅宣告該作專屬覆寫與擴充。"
+  },
+  "layering": {
+    "override_path_convention": "games/<game_id>/glossary_override.json",
+    "child_inherits_value": "../../shared/master_glossary.json",
+    "merge_strategy": {
+      "qa_whitelist_chars": "set_union (child may declare remove_qa_whitelist_chars)",
+      "qa_whitelist_terms": "set_union (child may declare remove_qa_whitelist_terms)",
+      "forbidden_cn_residuals": "set_union (child may declare remove_forbidden_cn_residuals)",
+      "opencc_post_overrides.char_replacements": "merge_by_from (child overrides matching 'from', appends new; exceptions union unless replace_exceptions=true; child may declare disable_rule_ids or remove_from)",
+      "opencc_post_overrides.term_replacements": "merge_by_from (child overrides matching 'from', appends new; child may declare disable_rule_ids or remove_from)",
+      "shenying_typos.text_rules": "merge_by_cn (auto-synced into opencc_post_overrides.term_replacements if added in child)",
+      "speakers": "merge_by_jp_cn_pair (fallback to cn in monolingual mode; child overrides parent)",
+      "proper_nouns": "merge_by_jp_cn_pair (child may set status='disabled' to suppress a master rule for that game)",
+      "contextual_terms": "merge_by_jp_cn_pair (advisory only; never auto-replaced or QA hard-errored)",
+      "honorifics_and_style": "merge_by_jp",
+      "cn_to_tw_terms": "merge_by_cn (child may set status='disabled' to suppress for that game)",
+      "homographs_watch": "merge_by_cn_char"
+    },
+    "game_overrides_registry": {
+      "dc2_pc": {
+        "override_file": "games/dc2_pc/glossary_override.json",
+        "series": "D.C.II",
+        "status": "completed_baseline",
+        "note": "原基準作（完整 372 組說話者表與 D.C.II P.C. 專屬修復見 <dc2_pc_baseline>/glossary.json，唯讀參考）"
+      },
+      "dc2_sc": {
+        "override_file": "games/dc2_sc/glossary_override.json",
+        "series": "D.C.II",
+        "status": "planned",
+        "note": "Wave 1；單語 CN 混雜未譯 JP，需補充 S.C. 專屬角色/說話者與錯字表"
+      },
+      "dc2_fl": {
+        "override_file": "games/dc2_fl/glossary_override.json",
+        "series": "D.C.II",
+        "status": "planned",
+        "note": "Wave 2；雙語，需先解 qd61.ttf 碼表並補充 F.L. 專屬說話者"
+      },
+      "dc2_dm": {
+        "override_file": "games/dc2_dm/glossary_override.json",
+        "series": "D.C.II",
+        "status": "planned",
+        "note": "Wave 3；雙語 MES v2，補充 D.M. 婚後路線專屬名詞與說話者"
+      },
+      "dc3_pp": {
+        "override_file": "games/dc3_pp/glossary_override.json",
+        "series": "D.C.III",
+        "status": "planned",
+        "note": "Wave 3；補充 D.C.III 角色（風見雞學園/初音島雙篇）與 ruby 策略覆寫"
+      },
+      "dc3_dd": {
+        "override_file": "games/dc3_dd/glossary_override.json",
+        "series": "D.C.III",
+        "status": "planned",
+        "note": "Wave 3；補充 D.C.III D.D. 角色與確認官中名詞（風見雞學院/魔女之夜）"
+      },
+      "dc3_wy": {
+        "override_file": "games/dc3_wy/glossary_override.json",
+        "series": "D.C.III",
+        "status": "planned",
+        "note": "Wave 3；補充 D.C.III W.Y. 角色與說話者"
+      },
+      "dc3_r": {
+        "override_file": "games/dc3_r/glossary_override.json",
+        "series": "D.C.III",
+        "status": "planned",
+        "note": "Wave 4；Unity 單語 CN，補充 D.C.III R 角色與稱謂"
+      }
+    }
+  },
+  "qa_whitelist_chars": [
+    "着",
+    "裏"
+  ],
+  "qa_whitelist_terms": [
+    "家伙"
+  ],
+  "opencc_post_overrides": {
+    "description": "套用於 OpenCC `s2t` 之後的確定性覆寫規則（依順序執行：先保護 exceptions，再執行 char/term replacements，最後還原 exceptions）。",
+    "char_replacements": [
+      {
+        "from": "著",
+        "to": "着",
+        "rule_id": "T2",
+        "note": "使用者鎖定 T2：全篇統一用『着』；僅書面『zhù』詞保留『著』（見 exceptions）",
+        "exceptions": [
+          "著名",
+          "著作",
+          "顯著",
+          "土著",
+          "執著",
+          "專著",
+          "名著",
+          "著稱",
+          "著者",
+          "著述",
+          "原著",
+          "編著",
+          "卓著",
+          "昭著",
+          "巨著",
+          "合著",
+          "遺著",
+          "譯著",
+          "自著",
+          "漢頓著"
+        ]
+      },
+      {
+        "from": "裡",
+        "to": "裏",
+        "rule_id": "T3",
+        "note": "使用者鎖定 T3：OpenCC s2t 預設轉『裡』，覆寫為『裏』；距離/人名/音譯詞保留『里』（若 OpenCC 誤轉為『裡』則還原，見 exceptions_to_li）",
+        "exceptions_keep_li": [
+          "里奧",
+          "里村",
+          "伊賀之里",
+          "里程",
+          "公里",
+          "千里",
+          "百里",
+          "萬里",
+          "華里",
+          "鄰里",
+          "鄉里",
+          "卡路里",
+          "歇斯底里",
+          "加里",
+          "德里",
+          "馬里",
+          "巴里",
+          "克里",
+          "亞里",
+          "布里",
+          "蘇里",
+          "塔里",
+          "梅里",
+          "法里",
+          "莫里",
+          "佩里",
+          "薩里",
+          "哈里",
+          "凱里",
+          "拉里",
+          "埃里",
+          "尤里",
+          "奧里",
+          "伊里",
+          "納里",
+          "弗里",
+          "托里",
+          "英里",
+          "十里",
+          "市井里"
+        ]
+      },
+      {
+        "from": "臺",
+        "to": "台",
+        "rule_id": "T1",
+        "note": "使用者鎖定 T1：統一用『台』（台詞/舞台/平台/講台/櫃台/台階/天台）"
+      },
+      {
+        "from": "姊",
+        "to": "姐",
+        "rule_id": "S3_S4",
+        "note": "使用者鎖定 S3/S4：統一『學姐』『音姐』『姐姐』"
+      },
+      {
+        "from": "妳",
+        "to": "你",
+        "rule_id": "S1",
+        "note": "使用者鎖定 S1：全篇統一『你』"
+      },
+      {
+        "from": "祕",
+        "to": "秘",
+        "rule_id": "T4",
+        "note": "使用者鎖定 T4：統一『秘密』"
+      },
+      {
+        "from": "喫",
+        "to": "吃",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 3,532 次）→ 台灣標準『吃』"
+      },
+      {
+        "from": "纔",
+        "to": "才",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 1,858 次）→ 台灣標準『才』"
+      },
+      {
+        "from": "牀",
+        "to": "床",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 538 次）→ 台灣標準『床』"
+      },
+      {
+        "from": "脣",
+        "to": "唇",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 327 次）→ 台灣標準『唇』"
+      },
+      {
+        "from": "麪",
+        "to": "麵",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 310 次）→ 台灣標準『麵』"
+      },
+      {
+        "from": "羣",
+        "to": "群",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 114 次）→ 台灣標準『群』"
+      },
+      {
+        "from": "衆",
+        "to": "眾",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 108 次）→ 台灣標準『眾』"
+      },
+      {
+        "from": "啓",
+        "to": "啟",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 58 次）→ 台灣標準『啟』"
+      },
+      {
+        "from": "豔",
+        "to": "艷",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 49 次）→ 台灣標準『艷』"
+      },
+      {
+        "from": "僞",
+        "to": "偽",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 37 次）→ 台灣標準『偽』"
+      },
+      {
+        "from": "峯",
+        "to": "峰",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 26 次）→ 台灣標準『峰』"
+      },
+      {
+        "from": "歎",
+        "to": "嘆",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 11 次）→ 台灣標準『嘆』"
+      },
+      {
+        "from": "皁",
+        "to": "皂",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 6 次）→ 台灣標準『皂』"
+      },
+      {
+        "from": "昇",
+        "to": "升",
+        "rule_id": "TW_VAR",
+        "note": "OpenCC s2t 異體字（實測 5 次，如『昇天』）→ 台灣標準『升』"
+      },
+      {
+        "from": "歩",
+        "to": "步",
+        "rule_id": "JP_RES",
+        "note": "日文異體殘留（實測 1 次『散歩』）→ 『步』"
+      },
+      {
+        "from": "絶",
+        "to": "絕",
+        "rule_id": "JP_RES",
+        "note": "日文異體殘留（實測 1 次『絶妙』）→ 『絕』"
+      },
+      {
+        "from": "沢",
+        "to": "澤",
+        "rule_id": "JP_RES",
+        "note": "日文異體殘留（實測 1 次『沢井』）→ 『澤』"
+      }
+    ],
+    "term_replacements": [
+      {
+        "from": "傢伙",
+        "to": "家伙",
+        "rule_id": "T5",
+        "note": "使用者鎖定 T5：勿轉『傢伙』"
+      },
+      {
+        "from": "艾西婭",
+        "to": "艾西亞",
+        "rule_id": "C3",
+        "note": "使用者拍板 C3"
+      },
+      {
+        "from": "白河琴莉",
+        "to": "白河小鳥",
+        "rule_id": "C5",
+        "note": "使用者拍板 C5"
+      },
+      {
+        "from": "學姊",
+        "to": "學姐",
+        "rule_id": "S3",
+        "note": "使用者拍板 S3"
+      },
+      {
+        "from": "音姊",
+        "to": "音姐",
+        "rule_id": "S4",
+        "note": "使用者拍板 S4"
+      },
+      {
+        "from": "姊姊",
+        "to": "姐姐",
+        "rule_id": "S4",
+        "note": "使用者拍板 S4"
+      },
+      {
+        "from": "祕密",
+        "to": "秘密",
+        "rule_id": "T4",
+        "note": "使用者拍板 T4"
+      },
+      {
+        "from": "公布",
+        "to": "公佈",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "宣布",
+        "to": "宣佈",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "布置",
+        "to": "佈置",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "发布",
+        "to": "發佈",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "發布",
+        "to": "發佈",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "分布",
+        "to": "分佈",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "遍布",
+        "to": "遍佈",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "布滿",
+        "to": "佈滿",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "密布",
+        "to": "密佈",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "散布",
+        "to": "散佈",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "頒布",
+        "to": "頒佈",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "布署",
+        "to": "佈署",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "布局",
+        "to": "佈局",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "布景",
+        "to": "佈景",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "布告",
+        "to": "佈告",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "排布",
+        "to": "排佈",
+        "rule_id": "T6",
+        "note": "使用者拍板 T6"
+      },
+      {
+        "from": "好象",
+        "to": "好像",
+        "rule_id": "TYPO_1",
+        "note": "神櫻錯字（312次）"
+      },
+      {
+        "from": "想象",
+        "to": "想像",
+        "rule_id": "TYPO_2",
+        "note": "神櫻混用（207次）"
+      },
+      {
+        "from": "倒蹋",
+        "to": "倒塌",
+        "rule_id": "TYPO_3",
+        "note": "神櫻錯字（1次）"
+      },
+      {
+        "from": "卤莽",
+        "to": "魯莽",
+        "rule_id": "TYPO_4",
+        "note": "神櫻誤植（2次）"
+      },
+      {
+        "from": "鹵莽",
+        "to": "魯莽",
+        "rule_id": "TYPO_4",
+        "note": "OpenCC s2t 將『卤莽』轉為『鹵莽』"
+      },
+      {
+        "from": "滷莽",
+        "to": "魯莽",
+        "rule_id": "TYPO_4",
+        "note": "預防將『卤莽』轉為『滷莽』"
+      },
+      {
+        "from": "伊賀之裏",
+        "to": "伊賀之里",
+        "rule_id": "T3_EX",
+        "note": "OpenCC s2t 誤將『伊贺之里』轉為『伊賀之裏』"
+      },
+      {
+        "from": "執着",
+        "to": "執著",
+        "rule_id": "T2_EX",
+        "note": "OpenCC s2t 將『执着』轉為『執着』；書面詞統一『執著』"
+      },
+      {
+        "from": "够戗",
+        "to": "夠嗆",
+        "rule_id": "TYPO_5",
+        "note": "神櫻異體（3次）"
+      },
+      {
+        "from": "夠戧",
+        "to": "夠嗆",
+        "rule_id": "TYPO_5",
+        "note": "預防 OpenCC 將『够戗』轉為『夠戧』"
+      },
+      {
+        "from": "附校",
+        "to": "附屬",
+        "rule_id": "T10",
+        "note": "使用者拍板 T10"
+      },
+      {
+        "from": "暖桌",
+        "to": "被爐",
+        "rule_id": "T8",
+        "note": "使用者拍板 T8"
+      },
+      {
+        "from": "福利社",
+        "to": "小賣部",
+        "rule_id": "T7",
+        "note": "使用者拍板 T7"
+      },
+      {
+        "from": "合作社",
+        "to": "小賣部",
+        "rule_id": "T7",
+        "note": "使用者拍板 T7"
+      },
+      {
+        "from": "樓頂",
+        "to": "天台",
+        "rule_id": "T9",
+        "note": "使用者拍板 T9"
+      },
+      {
+        "from": "漫才搭檔",
+        "to": "相聲組合",
+        "rule_id": "S8",
+        "note": "使用者拍板 S8"
+      },
+      {
+        "from": "嘆爲觀止",
+        "to": "嘆為觀止",
+        "rule_id": "TW_STD",
+        "note": "台灣標準字形『為』"
+      },
+      {
+        "from": "歎爲觀止",
+        "to": "嘆為觀止",
+        "rule_id": "TW_STD",
+        "note": "台灣標準字形『嘆為』"
+      },
+      {
+        "from": "歎為觀止",
+        "to": "嘆為觀止",
+        "rule_id": "TW_STD",
+        "note": "台灣標準字形『嘆為』"
+      },
+      {
+        "from": "爲",
+        "to": "為",
+        "rule_id": "TW_STD",
+        "note": "統一『為』(U+70BA)"
+      },
+      {
+        "from": "裏奧",
+        "to": "里奧",
+        "rule_id": "T3_EX",
+        "note": "保護人名『里奧』（含防呆）"
+      },
+      {
+        "from": "裏\n奧",
+        "to": "里\n奧",
+        "rule_id": "T3_EX",
+        "note": "保護跨行折斷之人名『里\\n奧』（實測見 ind_0114_e1_erk / ind_0120_f1_erk 等）"
+      },
+      {
+        "from": "裏村",
+        "to": "里村",
+        "rule_id": "T3_EX",
+        "note": "保護地名/姓氏『里村』"
+      },
+      {
+        "from": "卡路裏",
+        "to": "卡路里",
+        "rule_id": "T3_EX",
+        "note": "保護外來語『卡路里』"
+      },
+      {
+        "from": "萬裏",
+        "to": "萬里",
+        "rule_id": "T3_EX",
+        "note": "保護距離詞『萬里』"
+      },
+      {
+        "from": "千裏",
+        "to": "千里",
+        "rule_id": "T3_EX",
+        "note": "保護距離詞『千里』"
+      },
+      {
+        "from": "公裏",
+        "to": "公里",
+        "rule_id": "T3_EX",
+        "note": "保護距離詞『公里』"
+      },
+      {
+        "from": "英裏",
+        "to": "英里",
+        "rule_id": "T3_EX",
+        "note": "保護距離詞『英里』"
+      },
+      {
+        "from": "裏程",
+        "to": "里程",
+        "rule_id": "T3_EX",
+        "note": "保護距離詞『里程』"
+      },
+      {
+        "from": "歇斯底裏",
+        "to": "歇斯底里",
+        "rule_id": "T3_EX",
+        "note": "保護外來語『歇斯底里』"
+      },
+      {
+        "from": "鄰裏",
+        "to": "鄰里",
+        "rule_id": "T3_EX",
+        "note": "保護『鄰里』"
+      },
+      {
+        "from": "鄉裏",
+        "to": "鄉里",
+        "rule_id": "T3_EX",
+        "note": "保護『鄉里』"
+      },
+      {
+        "from": "芙罗拉",
+        "to": "芙蘿拉",
+        "rule_id": "C7",
+        "note": "對白與說話者統一『芙蘿拉』"
+      },
+      {
+        "from": "芙羅拉",
+        "to": "芙蘿拉",
+        "rule_id": "C7",
+        "note": "對白與說話者統一『芙蘿拉』（OpenCC 輸出芙羅拉）"
+      },
+      {
+        "from": "哈利玛奥",
+        "to": "哈利瑪奧",
+        "rule_id": "C9",
+        "note": "對白與說話者統一『哈利瑪奧』"
+      },
+      {
+        "from": "哈利馬奧",
+        "to": "哈利瑪奧",
+        "rule_id": "C9",
+        "note": "對白與說話者統一『哈利瑪奧』"
+      },
+      {
+        "from": "杰米",
+        "to": "傑米",
+        "rule_id": "C8",
+        "note": "對白與說話者統一『傑米』"
+      },
+      {
+        "from": "腦海里",
+        "to": "腦海裏",
+        "rule_id": "T3_FIX",
+        "note": "修復舊版海裏→海里誤傷（實測 52 處）"
+      },
+      {
+        "from": "大海里",
+        "to": "大海裏",
+        "rule_id": "T3_FIX",
+        "note": "預防海裏→海里誤傷"
+      },
+      {
+        "from": "人海里",
+        "to": "人海裏",
+        "rule_id": "T3_FIX",
+        "note": "預防海裏→海里誤傷"
+      },
+      {
+        "from": "花海里",
+        "to": "花海裏",
+        "rule_id": "T3_FIX",
+        "note": "預防海裏→海里誤傷"
+      },
+      {
+        "from": "火海里",
+        "to": "火海裏",
+        "rule_id": "T3_FIX",
+        "note": "預防海裏→海里誤傷"
+      },
+      {
+        "from": "事故里",
+        "to": "事故裏",
+        "rule_id": "T3_FIX",
+        "note": "修復舊版故裏→故里誤傷（1 處）"
+      },
+      {
+        "from": "這里數年",
+        "to": "這裏數年",
+        "rule_id": "T3_FIX",
+        "note": "修復舊版裏數→里數誤傷（1 處）"
+      },
+      {
+        "from": "表格里",
+        "to": "表格裏",
+        "rule_id": "T3_FIX",
+        "note": "修復舊版格裏→格里誤傷（1 處）"
+      },
+      {
+        "from": "歇斯里底",
+        "to": "歇斯底里",
+        "rule_id": "TYPO_6",
+        "note": "神櫻錯字（1 處）"
+      },
+      {
+        "from": "隻有",
+        "to": "只有",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 30 處皆副詞『只有』）"
+      },
+      {
+        "from": "隻要",
+        "to": "只要",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 8 處皆『只要』）"
+      },
+      {
+        "from": "隻能",
+        "to": "只能",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 6 處皆『只能』）"
+      },
+      {
+        "from": "隻是",
+        "to": "只是",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 5 處皆『只是』）"
+      },
+      {
+        "from": "由夢迴",
+        "to": "由夢回",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤將『由梦回』切為『由+夢迴』（實測 8 處）"
+      },
+      {
+        "from": "週圍",
+        "to": "周圍",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 7 處）"
+      },
+      {
+        "from": "週而復始",
+        "to": "周而復始",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 6 處）"
+      },
+      {
+        "from": "髮生",
+        "to": "發生",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 3 處）"
+      },
+      {
+        "from": "髮現",
+        "to": "發現",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 3 處）"
+      },
+      {
+        "from": "髮火",
+        "to": "發火",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 2 處）"
+      },
+      {
+        "from": "髮誓",
+        "to": "發誓",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 2 處）"
+      },
+      {
+        "from": "髮覺",
+        "to": "發覺",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 1 處）"
+      },
+      {
+        "from": "被髮售",
+        "to": "被發售",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 1 處）"
+      },
+      {
+        "from": "不斷髮出",
+        "to": "不斷發出",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（避開『頭髮出現』）"
+      },
+      {
+        "from": "男生髮出",
+        "to": "男生發出",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（避開『頭髮出現』）"
+      },
+      {
+        "from": "拳頭髮出",
+        "to": "拳頭發出",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（避開『頭髮出現』）"
+      },
+      {
+        "from": "班長髮出",
+        "to": "班長發出",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（避開『頭髮出現』）"
+      },
+      {
+        "from": "枕頭髮出",
+        "to": "枕頭發出",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（避開『頭髮出現』）"
+      },
+      {
+        "from": "手錶示",
+        "to": "手表示",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 1 處）"
+      },
+      {
+        "from": "錶情",
+        "to": "表情",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 1 處）"
+      },
+      {
+        "from": "幹淨",
+        "to": "乾淨",
+        "rule_id": "OCC_FIX",
+        "note": "OpenCC s2t 誤轉（實測 1 處）"
+      }
+    ],
+    "bu_keep_cloth_examples": [
+      "布丁",
+      "布偶",
+      "畫布",
+      "桌布",
+      "抹布",
+      "冷布",
+      "布料",
+      "兜襠布",
+      "棉布",
+      "紗布",
+      "白布",
+      "破布",
+      "出布",
+      "布谷鳥",
+      "瀑布",
+      "帆布"
+    ],
+    "t3_li_note": "先對 OpenCC 輸出的『裡』全部置換為『裏』，同時確保上述 exceptions_keep_li（如『里奧』『卡路里』『千里』『公里』『萬里』『伊賀之里』『歇斯底里』）維持『里』，絕不可誤轉為『裏』。"
+  },
+  "shenying_typos": {
+    "description": "神櫻漢化組劇本實測高頻錯字與異體誤植規則（同時同步於 opencc_post_overrides.term_replacements、cn_to_tw_terms 與 forbidden_cn_residuals，確保舊版與 Hub 工具鏈皆自動生效）。",
+    "text_rules": [
+      {
+        "rule_id": "TYPO_1",
+        "cn": "好象",
+        "opencc_variants": [
+          "好象"
+        ],
+        "tw": "好像",
+        "status": "locked",
+        "note": "神櫻高頻錯字（D.C.II P.C. 實測 312 次）"
+      },
+      {
+        "rule_id": "TYPO_2",
+        "cn": "想象",
+        "opencc_variants": [
+          "想象"
+        ],
+        "tw": "想像",
+        "status": "locked",
+        "note": "神櫻混用（D.C.II P.C. 實測 207 次），統一台灣標準『想像』"
+      },
+      {
+        "rule_id": "TYPO_3",
+        "cn": "倒蹋",
+        "opencc_variants": [
+          "倒蹋"
+        ],
+        "tw": "倒塌",
+        "status": "locked",
+        "note": "神櫻錯字"
+      },
+      {
+        "rule_id": "TYPO_4",
+        "cn": "卤莽",
+        "opencc_variants": [
+          "卤莽",
+          "鹵莽",
+          "滷莽"
+        ],
+        "tw": "魯莽",
+        "status": "locked",
+        "note": "神櫻誤植（『卤』誤替『鲁』），含 OpenCC 衍生字形防呆"
+      },
+      {
+        "rule_id": "TYPO_5",
+        "cn": "够戗",
+        "opencc_variants": [
+          "够戗",
+          "夠戧"
+        ],
+        "tw": "夠嗆",
+        "status": "locked",
+        "note": "神櫻異體，含 OpenCC 衍生字形防呆"
+      },
+      {
+        "rule_id": "TYPO_6",
+        "cn": "歇斯里底",
+        "opencc_variants": [
+          "歇斯里底"
+        ],
+        "tw": "歇斯底里",
+        "status": "locked",
+        "note": "神櫻錯字（字序顛倒）"
+      }
+    ],
+    "speaker_and_ascii_audit_patterns": [
+      {
+        "pattern": "]",
+        "example": "']' / '义之]'",
+        "note": "神櫻說話者標籤殘留半形右中括號，各作於 Stage 1 掃描後寫入該作 glossary_override.json 修復"
+      },
+      {
+        "pattern": "?",
+        "example": "'小恋?义之'",
+        "note": "多人同聲標籤半形問號殘留，統一修復為中點『·』(U+00B7)"
+      },
+      {
+        "pattern": "\\",
+        "example": "對白中殘留反斜線 `\\`",
+        "note": "應檢查是否為漏換行或跳脫符號殘留"
+      },
+      {
+        "pattern": "typo_speaker",
+        "example": "'义着' / '音际' / '笑脸' / '女学生！' / 殘留假名或空白",
+        "note": "雙語模式可透過 JP 0x4B 對齊自動發現並寫入該作 glossary_override.json"
+      }
+    ]
+  },
+  "speakers": [
+    {
+      "jp": "義之",
+      "cn": "义之",
+      "tw": "義之",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "主角櫻內義之（27,611 筆）；同時修復神櫻錯字/漏翻：義之(11)/空白(5)/']'(1)/'义之]'(1)/'义之君'(1)/'义着'(1)"
+    },
+    {
+      "jp": "音姫",
+      "cn": "音姬",
+      "tw": "音姬",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "預設拍板 C1：採台灣標準字『姬』(U+59EC)"
+    },
+    {
+      "jp": "まゆき",
+      "cn": "真由纪",
+      "tw": "真由紀",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "高坂真由紀（4,249 筆）；修復神櫻殘留假名『まゆき』(1)"
+    },
+    {
+      "jp": "由夢",
+      "cn": "由梦",
+      "tw": "由夢",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "朝倉由夢（4,101 筆）；修復神櫻『由夢』(4)已同繁體"
+    },
+    {
+      "jp": "小恋",
+      "cn": "小恋",
+      "tw": "小戀",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "月島小戀（3,795 筆）；修復神櫻錯字『笑脸』(1)/空白(1)"
+    },
+    {
+      "jp": "茜",
+      "cn": "茜",
+      "tw": "茜",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "花咲茜（3,784 筆）；修復神櫻誤標『杏』(2)"
+    },
+    {
+      "jp": "杏",
+      "cn": "杏",
+      "tw": "杏",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "雪村杏（3,595 筆）；修復神櫻漏標空白(1)"
+    },
+    {
+      "jp": "ななか",
+      "cn": "奈奈香",
+      "tw": "奈奈香",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "白河奈奈香（3,536 筆）；修復神櫻殘留假名『ななか』(1)/誤標『小恋』(1)"
+    },
+    {
+      "jp": "エリカ",
+      "cn": "艾莉卡",
+      "tw": "艾莉卡",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "預設拍板 C4：維持『艾莉卡』（對白ムラサキ為『紫』）"
+    },
+    {
+      "jp": "渉",
+      "cn": "涉",
+      "tw": "涉",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "預設拍板 C2：採台灣標準字『涉』(U+6D89)"
+    },
+    {
+      "jp": "麻耶",
+      "cn": "麻耶",
+      "tw": "麻耶",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "澤井麻耶（2,701 筆）"
+    },
+    {
+      "jp": "美夏",
+      "cn": "美夏",
+      "tw": "美夏",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "天枷美夏（2,278 筆）；修復神櫻誤標『义之』(2)"
+    },
+    {
+      "jp": "さくら",
+      "cn": "樱",
+      "tw": "櫻",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "芳乃櫻（1,750 筆）"
+    },
+    {
+      "jp": "杉並",
+      "cn": "杉并",
+      "tw": "杉並",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "杉並（1,653 筆）；簡中『杉并』統一轉回繁體/日文『杉並』"
+    },
+    {
+      "jp": "アイシア",
+      "cn": "艾西娅",
+      "tw": "艾西亞",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "使用者拍板 C3：『アイシア』統一譯『艾西亞』"
+    },
+    {
+      "jp": "まひる",
+      "cn": "真昼",
+      "tw": "真晝",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "小鳥遊真晝（1,069 筆）"
+    },
+    {
+      "jp": "水越",
+      "cn": "水越",
+      "tw": "水越",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "保健室老師水越舞佳（626 筆，日文ルビ確認為 みずこし まいか，非水越萌）"
+    },
+    {
+      "jp": "忍",
+      "cn": "忍",
+      "tw": "忍",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "藤林忍（515 筆，伊賀流忍術繼承人）"
+    },
+    {
+      "jp": "莉乃",
+      "cn": "莉乃",
+      "tw": "莉乃",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "莉乃（506 筆，D.C.II P.C. 新線角色）"
+    },
+    {
+      "jp": "？？？",
+      "cn": "？？？",
+      "tw": "？？？",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": ""
+    },
+    {
+      "jp": "ゆず",
+      "cn": "柚",
+      "tw": "柚",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "預設拍板 C11：統一『柚』"
+    },
+    {
+      "jp": "リオ",
+      "cn": "里奥",
+      "tw": "里奧",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "預設拍板 C6：距離/人名維持『里』→『里奧』"
+    },
+    {
+      "jp": "勇斗",
+      "cn": "勇斗",
+      "tw": "勇斗",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "澤井勇斗（159 筆，麻耶之弟）"
+    },
+    {
+      "jp": "はりまお",
+      "cn": "哈利玛奥",
+      "tw": "哈利瑪奧",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "預設拍板 C9：『哈利瑪奧』"
+    },
+    {
+      "jp": "ミキ",
+      "cn": "美纪",
+      "tw": "美紀",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "美紀（149 筆，真晝同班同學）"
+    },
+    {
+      "jp": "慎",
+      "cn": "慎",
+      "tw": "慎",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "慎（113 筆）"
+    },
+    {
+      "jp": "純一",
+      "cn": "纯一",
+      "tw": "純一",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "朝倉純一（92 筆，D.C. 初代主角）"
+    },
+    {
+      "jp": "フローラ",
+      "cn": "芙罗拉",
+      "tw": "芙蘿拉",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "預設拍板 C7：『芙蘿拉』"
+    },
+    {
+      "jp": "めぐみ",
+      "cn": "惠",
+      "tw": "惠",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "惠（79 筆）"
+    },
+    {
+      "jp": "μ",
+      "cn": "μ",
+      "tw": "μ",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "機器人 μ（78 筆，日文ルビ ミュー，保留希臘字母 μ）"
+    },
+    {
+      "jp": "男子生徒",
+      "cn": "男生",
+      "tw": "男生",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "女子生徒",
+      "cn": "女生",
+      "tw": "女生",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "？？",
+      "cn": "？？",
+      "tw": "？？",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": ""
+    },
+    {
+      "jp": "声",
+      "cn": "声音",
+      "tw": "聲音",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": ""
+    },
+    {
+      "jp": "女の子",
+      "cn": "女孩子",
+      "tw": "女孩子",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "美秋",
+      "cn": "美秋",
+      "tw": "美秋",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "澤井美秋（41 筆，ミアキ）"
+    },
+    {
+      "jp": "先生",
+      "cn": "老师",
+      "tw": "老師",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": ""
+    },
+    {
+      "jp": "キャスター",
+      "cn": "播音员",
+      "tw": "播音員",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "ぼーと",
+      "cn": "波特",
+      "tw": "波特",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "預設拍板：『波特』"
+    },
+    {
+      "jp": "綾子",
+      "cn": "绫子",
+      "tw": "綾子",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "澤井綾子（33 筆，麻耶之母）"
+    },
+    {
+      "jp": "戯矢利尊先生",
+      "cn": "戏矢利尊老师",
+      "tw": "戲矢利尊老師",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "戲矢利尊（ギャリソン）老師（31 筆）；統一神櫻異體『戯矢利尊老师』(1)"
+    },
+    {
+      "jp": "女子生徒",
+      "cn": "女学生",
+      "tw": "女學生",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "翠",
+      "cn": "翠",
+      "tw": "翠",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "翠（30 筆）"
+    },
+    {
+      "jp": "店員",
+      "cn": "店员",
+      "tw": "店員",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": ""
+    },
+    {
+      "jp": "マペットくん",
+      "cn": "指娃娃君",
+      "tw": "指娃娃君",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "看護師",
+      "cn": "护士",
+      "tw": "護士",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "男子生徒",
+      "cn": "男学生",
+      "tw": "男學生",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "少女",
+      "cn": "少女",
+      "tw": "少女",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": ""
+    },
+    {
+      "jp": "女の子",
+      "cn": "女孩",
+      "tw": "女孩",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "司会",
+      "cn": "主持人",
+      "tw": "主持人",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": ""
+    },
+    {
+      "jp": "由姫",
+      "cn": "由姬",
+      "tw": "由姬",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "預設拍板 C1：與音姬同步採『姬』"
+    },
+    {
+      "jp": "生徒",
+      "cn": "学生",
+      "tw": "學生",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": ""
+    },
+    {
+      "jp": "男の人",
+      "cn": "男人",
+      "tw": "男人",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "音姫",
+      "cn": "音姫",
+      "tw": "音姬",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "統一台灣標準字『姬』(U+59EC)"
+    },
+    {
+      "jp": "一同",
+      "cn": "一齐",
+      "tw": "一齊",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "夢の主",
+      "cn": "梦的主人",
+      "tw": "夢的主人",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "社会科教師",
+      "cn": "社会课老师",
+      "tw": "社會課老師",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "使用者拍板 S6–S8：保留神櫻原譯對應繁體詞形"
+    },
+    {
+      "jp": "ジェイミー",
+      "cn": "杰米",
+      "tw": "傑米",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "預設拍板 C8：『傑米』"
+    },
+    {
+      "jp": "天枷博士",
+      "cn": "天枷博士",
+      "tw": "天枷博士",
+      "status": "locked",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "天枷博士（8 筆）"
+    },
+    {
+      "jp": "ケニー",
+      "cn": "肯尼",
+      "tw": "肯尼",
+      "status": "locked",
+      "series_scope": [
+        "D.C.II"
+      ],
+      "note": "肯尼（1 筆）"
+    }
+  ],
+  "proper_nouns": [
+    {
+      "jp": "桜内義之",
+      "cn": "樱内义之",
+      "tw": "櫻內義之",
+      "category": "character",
+      "status": "locked",
+      "note": "主角；dc2pc-cn.EXE 預設姓/名 0x101708.. / 0x10D960.. 同步更新為『櫻內』『義之』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "朝倉音姫",
+      "cn": "朝仓音姬",
+      "tw": "朝倉音姬",
+      "category": "character",
+      "status": "locked",
+      "note": "預設拍板 C1：採台灣標準字『姬』(U+59EC)",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "朝倉由夢",
+      "cn": "朝仓由梦",
+      "tw": "朝倉由夢",
+      "category": "character",
+      "status": "locked",
+      "note": "義妹（お兄ちゃん）；暱稱『小由夢』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "月島小恋",
+      "cn": "月岛小恋",
+      "tw": "月島小戀",
+      "category": "character",
+      "status": "locked",
+      "note": "讀音 つきしま ここ",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "雪村杏",
+      "cn": "雪村杏",
+      "tw": "雪村杏",
+      "category": "character",
+      "status": "locked",
+      "note": "讀音 ゆきむら あんず",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "花咲茜",
+      "cn": "花咲茜",
+      "tw": "花咲茜",
+      "category": "character",
+      "status": "locked",
+      "note": "讀音 はなさき あかね",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "天枷美夏",
+      "cn": "天枷美夏",
+      "tw": "天枷美夏",
+      "category": "character",
+      "status": "locked",
+      "note": "人型機器人女主角",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "白河ななか",
+      "cn": "白河奈奈香",
+      "tw": "白河奈奈香",
+      "category": "character",
+      "status": "locked",
+      "note": "台灣與神櫻皆慣用『奈奈香』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "アイシア",
+      "cn": "艾西娅",
+      "tw": "艾西亞",
+      "category": "character",
+      "status": "locked",
+      "note": "使用者拍板 C3：全篇鎖定『艾西亞』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "エリカ・ムラサキ",
+      "cn": "艾莉卡·紫",
+      "tw": "艾莉卡·紫",
+      "category": "character",
+      "status": "locked",
+      "note": "預設拍板 C4：維持『艾莉卡·紫』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "高坂まゆき",
+      "cn": "高坂真由纪",
+      "tw": "高坂真由紀",
+      "category": "character",
+      "status": "locked",
+      "note": "本校學生會副會長",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "小鳥遊まひる",
+      "cn": "小鸟游真昼",
+      "tw": "小鳥遊真晝",
+      "category": "character",
+      "status": "locked",
+      "note": "附校一年級",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "沢井麻耶",
+      "cn": "泽井麻耶",
+      "tw": "澤井麻耶",
+      "category": "character",
+      "status": "locked",
+      "note": "班長，讀音 さわい まや",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "芳乃さくら",
+      "cn": "芳乃樱",
+      "tw": "芳乃櫻",
+      "category": "character",
+      "status": "locked",
+      "note": "風見學園長／『櫻小姐』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "杉並",
+      "cn": "杉并",
+      "tw": "杉並",
+      "category": "character",
+      "status": "locked",
+      "note": "非公式新聞部長；簡中『杉并』務必轉為『杉並』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "板橋渉",
+      "cn": "板桥涉",
+      "tw": "板橋涉",
+      "category": "character",
+      "status": "locked",
+      "note": "預設拍板 C2：採台灣標準字『涉』(U+6D89)",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "水越舞佳",
+      "cn": "水越舞佳",
+      "tw": "水越舞佳",
+      "category": "character",
+      "status": "locked",
+      "note": "保健室老師（由 JP ルビ みずこし まいか 確認）",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "藤林忍",
+      "cn": "藤林忍",
+      "tw": "藤林忍",
+      "category": "character",
+      "status": "locked",
+      "note": "伊賀流忍術繼承人",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "莉乃",
+      "cn": "莉乃",
+      "tw": "莉乃",
+      "category": "character",
+      "status": "locked",
+      "note": "D.C.II P.C. 路線角色",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "小日向ゆず",
+      "cn": "小日向柚",
+      "tw": "小日向柚",
+      "category": "character",
+      "status": "locked",
+      "note": "奈奈香線角色",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "リオ・フォーカスライト",
+      "cn": "里奥·弗卡斯莱特",
+      "tw": "里奧·弗卡斯萊特",
+      "category": "character",
+      "status": "locked",
+      "note": "預設拍板 C6：人名維持『里』→『里奧·弗卡斯萊特』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "フローラ・クエイシー",
+      "cn": "芙罗拉·库埃希",
+      "tw": "芙蘿拉·庫埃希",
+      "category": "character",
+      "status": "locked",
+      "note": "預設拍板 C7：『芙蘿拉·庫埃希』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "はりまお",
+      "cn": "哈利玛奥",
+      "tw": "哈利瑪奧",
+      "category": "character",
+      "status": "locked",
+      "note": "預設拍板 C9：『哈利瑪奧』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "ぼーと",
+      "cn": "波特",
+      "tw": "波特",
+      "category": "character",
+      "status": "locked",
+      "note": "預設拍板：『波特』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "ミキ",
+      "cn": "美纪",
+      "tw": "美紀",
+      "category": "character",
+      "status": "locked",
+      "note": "真晝同學",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "ジェイミー",
+      "cn": "杰米",
+      "tw": "傑米",
+      "category": "character",
+      "status": "locked",
+      "note": "預設拍板 C8：『傑米』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "ケニー",
+      "cn": "肯尼",
+      "tw": "肯尼",
+      "category": "character",
+      "status": "locked",
+      "note": "",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "やまぐちけいた",
+      "cn": "山口庆太",
+      "tw": "山口慶太",
+      "category": "character",
+      "status": "locked",
+      "note": "小戀線走失男童",
+      "series_scope": [
+        "D.C.II P.C."
+      ]
+    },
+    {
+      "jp": "沢井勇斗",
+      "cn": "泽井勇斗",
+      "tw": "澤井勇斗",
+      "category": "character",
+      "status": "locked",
+      "note": "麻耶之弟",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "沢井美秋",
+      "cn": "泽井美秋",
+      "tw": "澤井美秋",
+      "category": "character",
+      "status": "locked",
+      "note": "ミアキ",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "沢井綾子",
+      "cn": "泽井绫子",
+      "tw": "澤井綾子",
+      "category": "character",
+      "status": "locked",
+      "note": "麻耶之母",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "沢井拓馬",
+      "cn": "泽井拓马",
+      "tw": "澤井拓馬",
+      "category": "character",
+      "status": "locked",
+      "note": "人型機器人設計者",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "天枷博士",
+      "cn": "天枷博士",
+      "tw": "天枷博士",
+      "category": "character",
+      "status": "locked",
+      "note": "",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "朝倉純一",
+      "cn": "朝仓纯一",
+      "tw": "朝倉純一",
+      "category": "character",
+      "status": "locked",
+      "note": "D.C. 初代主角",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "朝倉音夢",
+      "cn": "朝仓音梦",
+      "tw": "朝倉音夢",
+      "category": "character",
+      "status": "locked",
+      "note": "D.C. 初代角色（ind_0120_e1_ais.mes 提及）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "白河ことり",
+      "cn": "白河小鸟",
+      "tw": "白河小鳥",
+      "category": "character",
+      "status": "locked",
+      "note": "使用者拍板 C5：全篇鎖定『白河小鳥』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "天枷美春",
+      "cn": "天枷美春",
+      "tw": "天枷美春",
+      "category": "character",
+      "status": "locked",
+      "note": "D.C. 初代角色",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "水越眞子",
+      "cn": "水越真子",
+      "tw": "水越真子",
+      "category": "character",
+      "status": "locked",
+      "note": "預設拍板 C10：採『真子』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "水越萌",
+      "cn": "水越萌",
+      "tw": "水越萌",
+      "category": "character",
+      "status": "locked",
+      "note": "D.C. 初代角色",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "朝倉由姫",
+      "cn": "朝仓由姬",
+      "tw": "朝倉由姬",
+      "category": "character",
+      "status": "locked",
+      "note": "預設拍板 C1：與音姬同步採『姬』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "戯矢利尊",
+      "cn": "戏矢利尊",
+      "tw": "戲矢利尊",
+      "category": "character",
+      "status": "locked",
+      "note": "ギャリソン老師",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "μ",
+      "cn": "μ",
+      "tw": "μ",
+      "category": "character",
+      "status": "locked",
+      "note": "保留希臘字母 μ（JP ルビ ミュー）",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "エト",
+      "cn": "艾德",
+      "tw": "艾德",
+      "category": "character",
+      "status": "locked",
+      "note": "聖誕劇『聖夜の贈り物』失明少年",
+      "series_scope": [
+        "D.C.II P.C."
+      ]
+    },
+    {
+      "jp": "シャルル",
+      "cn": "夏露露",
+      "tw": "夏露露",
+      "category": "character",
+      "status": "locked",
+      "note": "聖誕劇女主角",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "シャル",
+      "cn": "夏露",
+      "tw": "夏露",
+      "category": "character",
+      "status": "locked",
+      "note": "夏露露簡稱",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "フレッド伯爵",
+      "cn": "弗雷德伯爵",
+      "tw": "弗雷德伯爵",
+      "category": "character",
+      "status": "locked",
+      "note": "聖誕劇角色",
+      "series_scope": [
+        "D.C.II P.C."
+      ]
+    },
+    {
+      "jp": "雪月花",
+      "cn": "雪月花",
+      "tw": "雪月花",
+      "category": "character",
+      "status": "locked",
+      "note": "月島小戀、雪村杏、花咲茜三人組",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "初音島",
+      "cn": "初音岛",
+      "tw": "初音島",
+      "category": "place",
+      "status": "locked",
+      "note": "主要舞台（はつねじま）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "風見学園",
+      "cn": "风见学园",
+      "tw": "風見學園",
+      "category": "school",
+      "status": "locked",
+      "note": "本校與附屬學校總稱（かざみがくえん）；註：本作無 D.C.III 的『風見鶏』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "風見学園付属",
+      "cn": "附校",
+      "tw": "附屬",
+      "category": "school",
+      "status": "locked",
+      "note": "使用者拍板 T10：『風見学園付属』鎖定『附屬』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "本校",
+      "cn": "本校",
+      "tw": "本校",
+      "category": "school",
+      "status": "locked",
+      "note": "高中部（本校）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "特別校舎",
+      "cn": "特别校舍",
+      "tw": "特別校舍",
+      "category": "place",
+      "status": "locked",
+      "note": "神櫻曾混譯『北教学楼』，統一鎖定『特別校舍』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "桜公園",
+      "cn": "樱花公园",
+      "tw": "櫻花公園",
+      "category": "place",
+      "status": "locked",
+      "note": "櫻花公園",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "生徒会",
+      "cn": "学生会",
+      "tw": "學生會",
+      "category": "school",
+      "status": "locked",
+      "note": "學生會",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "非公式新聞部",
+      "cn": "非正式新闻部",
+      "tw": "非公式新聞部",
+      "category": "school",
+      "status": "locked",
+      "note": "杉並的社團（全系列拍板統一鎖定『非公式新聞部』，取代舊譯『非正式新聞部』／『非官方新聞部』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "公式新聞部",
+      "cn": "官方新闻部",
+      "tw": "公式新聞部",
+      "category": "school",
+      "status": "locked",
+      "note": "與『非公式新聞部』對稱，全系列拍板統一鎖定『公式新聞部』（含社報『公式新聞』／『公式報紙』；不影響一般用語如『官方網站』）",
+      "series_scope": [
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "軽音部",
+      "cn": "轻音部",
+      "tw": "輕音部",
+      "category": "school",
+      "status": "locked",
+      "note": "輕音部",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "伊賀が里",
+      "cn": "伊贺村",
+      "tw": "伊賀之里",
+      "category": "place",
+      "status": "locked",
+      "note": "預設拍板：地名維持『里』→『伊賀之里』",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "jp": "枯れない桜",
+      "cn": "永不凋零的樱花",
+      "tw": "永不凋零的櫻花",
+      "category": "term",
+      "status": "locked",
+      "note": "核心設定（162 次）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "魔法",
+      "cn": "魔法",
+      "tw": "魔法",
+      "category": "term",
+      "status": "locked",
+      "note": "核心設定；JP 曾有ルビ 魔法(システム)",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "魔法使い",
+      "cn": "魔法使",
+      "tw": "魔法使",
+      "category": "term",
+      "status": "locked",
+      "note": "預設拍板 T13：鎖定『魔法使』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "クリスマスパーティー",
+      "cn": "圣诞派对",
+      "tw": "聖誕派對",
+      "category": "event",
+      "status": "locked",
+      "note": "含簡稱『クリパ』(389次)",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "人形劇",
+      "cn": "人偶剧",
+      "tw": "人偶劇",
+      "category": "event",
+      "status": "locked",
+      "note": "聖誕派對劇目（全篇一致 148 次）",
+      "series_scope": [
+        "D.C.II P.C."
+      ]
+    },
+    {
+      "jp": "お化け屋敷",
+      "cn": "鬼屋",
+      "tw": "鬼屋",
+      "category": "event",
+      "status": "locked",
+      "note": "聖誕派對選項",
+      "series_scope": [
+        "D.C.II P.C."
+      ]
+    },
+    {
+      "jp": "聖夜の贈り物",
+      "cn": "圣夜的礼物",
+      "tw": "聖夜的禮物",
+      "category": "event",
+      "status": "locked",
+      "note": "聖誕劇劇名",
+      "series_scope": [
+        "D.C.II P.C."
+      ]
+    },
+    {
+      "jp": "初詣",
+      "cn": "新年参拜",
+      "tw": "新年參拜",
+      "category": "event",
+      "status": "locked",
+      "note": "預設拍板 T12：鎖定『新年參拜』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "おみくじ",
+      "cn": "抽签",
+      "tw": "求籤",
+      "category": "item",
+      "status": "locked",
+      "note": "預設拍板 T12：鎖定『求籤』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "おせち料理",
+      "cn": "年夜饭",
+      "tw": "年菜",
+      "category": "item",
+      "status": "locked",
+      "note": "使用者拍板 T11：單一鎖定『年菜』（おせち料理可視語境保留『御節料理』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "コタツ",
+      "cn": "被炉",
+      "tw": "被爐",
+      "category": "item",
+      "status": "locked",
+      "note": "使用者拍板 T8：鎖定『被爐』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "チョコバナナ",
+      "cn": "巧克力香蕉",
+      "tw": "巧克力香蕉",
+      "category": "item",
+      "status": "locked",
+      "note": "",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "クレープ",
+      "cn": "可丽饼",
+      "tw": "可麗餅",
+      "category": "item",
+      "status": "locked",
+      "note": "",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "購買部",
+      "cn": "小卖部",
+      "tw": "小賣部",
+      "category": "place",
+      "status": "locked",
+      "note": "使用者拍板 T7：鎖定『小賣部』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "jp": "屋上",
+      "cn": "楼顶",
+      "tw": "天台",
+      "category": "place",
+      "status": "locked",
+      "note": "使用者拍板 T9：學校屋上鎖定『天台』（民宅屋頂仍視語境作『屋頂』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    }
+  ],
+  "contextual_terms": [
+    {
+      "jp": "パフェ",
+      "cn": "帕露菲",
+      "tw": "聖代",
+      "category": "item",
+      "status": "contextual",
+      "auto_replace": false,
+      "qa_enforce": false,
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "食品甜點『パフェ』依語境由潤飾人員譯為『聖代』；若為遊戲/作品名稱梗（如《帕露菲》/パルフェ）則保留『帕露菲』。",
+      "migration_note": "自 <dc2_pc_baseline>/glossary.json (v2.2-locked) 的 proper_nouns 移出：原鎖定規則在 Mode 2 QA 對 fst_1223_e1_nnk1/2.mes#c0002_4d 刻意保留之遊戲梗『帕露菲』造成 2 筆誤報 ERROR（見 final_report.md §三、§五）。移入 contextual_terms 後可避免自動盲替換與 Mode 2 誤報，同時保留語境指引。"
+    },
+    {
+      "jp": "おせち料理",
+      "cn": "年夜饭 / 年菜",
+      "tw": "年菜 / 御節料理",
+      "category": "item",
+      "status": "contextual",
+      "auto_replace": false,
+      "qa_enforce": false,
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "預設自動轉換依鎖定規則 T11 採『年菜』；若上下文強調日式傳統節慶料理專稱，潤飾階段可視語境人工採用『御節料理』。"
+    },
+    {
+      "jp": "屋上 / 屋根",
+      "cn": "楼顶 / 屋顶",
+      "tw": "天台 / 屋頂",
+      "category": "place",
+      "status": "contextual",
+      "auto_replace": false,
+      "qa_enforce": false,
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "學校或大樓屋上依 T9 鎖定『天台』；民宅斜屋頂（屋根）視語境保留『屋頂』。"
+    },
+    {
+      "jp": "保存 / セーブ",
+      "cn": "保存",
+      "tw": "儲存 / 保存",
+      "category": "ui_and_prose",
+      "status": "contextual",
+      "auto_replace": false,
+      "qa_enforce": false,
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "系統存檔 UI 層依 T15 採『儲存』；劇本對白中的『冷凍保存』『永遠保存』等非存檔語境保留『保存』。"
+    },
+    {
+      "jp": "プログラム / 手順",
+      "cn": "程序",
+      "tw": "程式 / 程序",
+      "category": "ui_and_prose",
+      "status": "contextual",
+      "auto_replace": false,
+      "qa_enforce": false,
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "軟體/機器人『プログラム』譯『程式』；安裝步驟『請依照正確程序安裝』等流程語境保留『程序』。"
+    },
+    {
+      "jp": "メニュー",
+      "cn": "菜单",
+      "tw": "菜單 / 選單",
+      "category": "ui_and_prose",
+      "status": "contextual",
+      "auto_replace": false,
+      "qa_enforce": false,
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ],
+      "note": "食堂／餐廳語境維持『菜單』；遊戲系統介面（UI）層使用『選單』。"
+    }
+  ],
+  "honorifics_and_style": [
+    {
+      "jp": "あなた / キミ",
+      "cn": "你",
+      "tw": "你",
+      "status": "locked",
+      "note": "使用者拍板 S1：全篇統一『你』，取消自動區分『妳』"
+    },
+    {
+      "jp": "彼女 / 彼 / それ",
+      "cn": "她 / 他 / 它",
+      "tw": "她 / 他 / 它（神祇視語境『祂』）",
+      "status": "locked",
+      "note": "語料統計：她(4,582)、他(2,039)、她們(879)、他們(644)、它(217)、祂(0)"
+    },
+    {
+      "jp": "〜くん",
+      "cn": "〜君",
+      "tw": "〜君",
+      "status": "locked",
+      "note": "JP 4,212 次，保持日系輕小說風格"
+    },
+    {
+      "jp": "〜さん",
+      "cn": "〜同学 / 〜小姐 / 〜先生",
+      "tw": "〜同學 / 〜小姐 / 〜先生",
+      "status": "locked",
+      "note": "同輩『同學』、女性長輩/鄰居『小姐』、男性長輩『先生』"
+    },
+    {
+      "jp": "〜ちゃん",
+      "cn": "小〜 / 〜酱",
+      "tw": "小〜（少數保留『〜醬』）",
+      "status": "locked",
+      "note": "預設拍板 S5：維持神櫻『小〜』為主"
+    },
+    {
+      "jp": "〜先輩 / 〜せんぱい",
+      "cn": "〜学姐 / 〜学长 / 〜前辈",
+      "tw": "〜學姐 / 〜學長 / 〜前輩",
+      "status": "locked",
+      "note": "使用者拍板 S3：全篇統一用『學姐』（勿轉『學姊』）"
+    },
+    {
+      "jp": "音姉 / お姉ちゃん",
+      "cn": "音姐 / 姐姐",
+      "tw": "音姐 / 姐姐",
+      "status": "locked",
+      "note": "使用者拍板 S4：全篇統一用『姐』（勿轉『音姊/姊姊』）"
+    },
+    {
+      "jp": "お兄ちゃん / 兄さん",
+      "cn": "哥哥",
+      "tw": "哥哥",
+      "status": "locked",
+      "note": "統一『哥哥』"
+    },
+    {
+      "jp": "さくらさん",
+      "cn": "樱小姐",
+      "tw": "櫻小姐",
+      "status": "locked",
+      "note": "義之對芳乃櫻的稱呼（1,349 次）"
+    },
+    {
+      "jp": "〜様 / 〜さま",
+      "cn": "〜大人 / 〜殿下",
+      "tw": "〜大人 / 〜殿下",
+      "status": "locked",
+      "note": "アイシア/μ/里奧線敬稱"
+    },
+    {
+      "jp": "〜殿",
+      "cn": "〜大人 / 〜阁下",
+      "tw": "〜殿下 / 〜閣下",
+      "status": "locked",
+      "note": "藤林忍武士風稱呼"
+    },
+    {
+      "jp": "｛ルビ／漢字｝",
+      "cn": "（神櫻已移除ルビ）",
+      "tw": "維持無ルビ純文字",
+      "status": "locked",
+      "note": "JP 含 418 種／613 次註音，神櫻已移除",
+      "cross_game_note": "預設無ルビ純文字；若特定作品引擎／外掛原生支援注音（如 D.C.III P.P. ruby.exe），由該作 glossary_override.json 覆寫。"
+    },
+    {
+      "jp": "全角間隔號『·』",
+      "cn": "·（半角混雜 ?）",
+      "tw": "·（U+00B7 統一）",
+      "status": "locked",
+      "note": "多人同聲標籤統一『義之·由夢』；修復『小恋?义之』"
+    },
+    {
+      "jp": "漫才・ボケ・ツッコミ / 生徒会役員・モブ呼称",
+      "cn": "相声・逗哏・捧哏 / 班主任・教导主任・学生会成员・部员",
+      "tw": "相聲・逗哏・捧哏 / 班主任・教導主任・學生會成員・部員",
+      "status": "locked",
+      "rule_id": "S6_S8",
+      "note": "使用者拍板 S6–S8：相聲詞彙、學園幹部與路人稱謂原則保留原譯並標準繁體化（不強改為『漫才搭檔』『吐槽/裝傻』『導師』）；僅修正錯別字與格式殘留。"
+    }
+  ],
+  "cn_to_tw_terms": [
+    {
+      "cn": "好象",
+      "tw": "好像",
+      "status": "locked",
+      "note": "神櫻錯字（312次！），全數修正為『好像』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "想像",
+      "tw": "想像",
+      "status": "locked",
+      "note": "統一『想像』（神櫻混用『想象』207次／『想像』85次）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "想象",
+      "tw": "想像",
+      "status": "locked",
+      "note": "台版標準統一為『想像』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "倒蹋",
+      "tw": "倒塌",
+      "status": "locked",
+      "note": "神櫻錯字",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "卤莽",
+      "tw": "魯莽",
+      "status": "locked",
+      "note": "神櫻誤植（『卤』誤替『鲁』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "够戗",
+      "tw": "夠嗆",
+      "status": "locked",
+      "note": "神櫻異體（『够呛』4次 /『够戗』3次）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "保存进度吗？",
+      "tw": "要儲存進度嗎？",
+      "status": "locked",
+      "note": "預設拍板 T15：SAVE.mes 0x4D 鎖定",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "读取进度吗？",
+      "tw": "要讀取進度嗎？",
+      "status": "locked",
+      "note": "LOAD.mes 0x4D",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "返回标题界面？",
+      "tw": "要返回標題畫面嗎？",
+      "status": "locked",
+      "note": "advmenu.mes 0x4D；『界面』→『畫面』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "回到初始设定吗？",
+      "tw": "要恢復初始設定嗎？",
+      "status": "locked",
+      "note": "option.mes 0x4D",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "你结束游戏吗？",
+      "tw": "要結束遊戲嗎？",
+      "status": "locked",
+      "note": "title_00..03.mes 0x4D；修正神櫻生硬翻譯",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "保存",
+      "tw": "儲存",
+      "status": "locked",
+      "note": "預設拍板 T15：UI 層『儲存』；劇本『冷凍保存/永遠保存』保留『保存』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "界面",
+      "tw": "介面",
+      "status": "locked",
+      "note": "UI/系統語境『介面』或『畫面』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "屏幕",
+      "tw": "螢幕",
+      "status": "locked",
+      "note": "標準台譯『螢幕』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "默认",
+      "tw": "預設",
+      "status": "locked",
+      "note": "UI 層『預設』；劇本『默認是事實』(1) 保留『默認』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "软件",
+      "tw": "軟體",
+      "status": "locked",
+      "note": "台譯『軟體』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "硬件",
+      "tw": "硬體",
+      "status": "locked",
+      "note": "台譯『硬體』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "程序",
+      "tw": "程式",
+      "status": "locked",
+      "note": "機器人/系統『程式』；EXE『依正確程序安裝』保留『程序』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "信息",
+      "tw": "訊息",
+      "status": "locked",
+      "note": "台譯『訊息』或『資訊』（『整理訊息/資訊』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "数据",
+      "tw": "資料",
+      "status": "locked",
+      "note": "台譯『資料』或『數據』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "菜单",
+      "tw": "菜單",
+      "status": "locked",
+      "note": "語料 53 次均指食堂/咖啡店菜單→保留『菜單』！UI 層才用『選單』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "档案",
+      "tw": "檔案",
+      "status": "locked",
+      "note": "EXE 訊息『無法新建 \"%s\" 檔案』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "设置",
+      "tw": "設定",
+      "status": "locked",
+      "note": "視語境用『設定』或『設置』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "学姐",
+      "tw": "學姐",
+      "status": "locked",
+      "note": "使用者拍板 S3：統一『學姐』（勿轉『學姊』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "方便面",
+      "tw": "泡麵",
+      "status": "locked",
+      "note": "台譯『泡麵』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "杯面",
+      "tw": "杯麵",
+      "status": "locked",
+      "note": "單一鎖定『杯麵』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "冰激凌",
+      "tw": "冰淇淋",
+      "status": "locked",
+      "note": "統一『冰淇淋』（神櫻混用 5 vs 2）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "土豆",
+      "tw": "馬鈴薯",
+      "status": "locked",
+      "note": "台譯『馬鈴薯』（神櫻混用 19 vs 1）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "菠萝",
+      "tw": "鳳梨",
+      "status": "locked",
+      "note": "台譯『鳳梨』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "色拉",
+      "tw": "沙拉",
+      "status": "locked",
+      "note": "統一『沙拉』（神櫻混用 12 vs 5）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "曲奇",
+      "tw": "餅乾",
+      "status": "locked",
+      "note": "台譯『餅乾』或『手工餅乾』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "朱古力",
+      "tw": "巧克力",
+      "status": "locked",
+      "note": "統一『巧克力』（156 vs 3，港式譯法）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "卫生间",
+      "tw": "洗手間",
+      "status": "locked",
+      "note": "統一『洗手間』（63 vs 4）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "创可贴",
+      "tw": "OK繃",
+      "status": "locked",
+      "note": "台譯『OK繃』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "公交车",
+      "tw": "公車",
+      "status": "locked",
+      "note": "統一『公車』（51 vs 3）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "自行车",
+      "tw": "腳踏車",
+      "status": "locked",
+      "note": "預設拍板：台譯『腳踏車』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "便利店",
+      "tw": "便利商店",
+      "status": "locked",
+      "note": "預設拍板：台譯『便利商店』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "小卖部",
+      "tw": "小賣部",
+      "status": "locked",
+      "note": "使用者拍板 T7：統一『小賣部』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "空调",
+      "tw": "空調",
+      "status": "locked",
+      "note": "單一鎖定『空調』（冬季語境人工可視需要改『暖氣』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "短信",
+      "tw": "簡訊",
+      "status": "locked",
+      "note": "台譯『簡訊』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "复印机",
+      "tw": "影印機",
+      "status": "locked",
+      "note": "台譯『影印機』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "塑料",
+      "tw": "塑膠",
+      "status": "locked",
+      "note": "台譯『塑膠』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "游戏中心",
+      "tw": "遊戲中心",
+      "status": "locked",
+      "note": "單一鎖定『遊戲中心』（日本ゲーセン）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "质量",
+      "tw": "品質",
+      "status": "locked",
+      "note": "『便宜沒好貨，還要看品質』→『品質』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "水平",
+      "tw": "水準",
+      "status": "locked",
+      "note": "預設拍板：抽象程度用『水準』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "班主任",
+      "tw": "班主任",
+      "status": "locked",
+      "note": "使用者拍板 S6-S8 保留原則：沿用神櫻『班主任』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "教导主任",
+      "tw": "教導主任",
+      "status": "locked",
+      "note": "使用者拍板 S6-S8 保留原則：沿用神櫻『教導主任』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "被炉",
+      "tw": "被爐",
+      "status": "locked",
+      "note": "使用者拍板 T8：統一『被爐』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "贝司",
+      "tw": "貝斯",
+      "status": "locked",
+      "note": "統一『貝斯』（神櫻混用 8 vs 1）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "相声",
+      "tw": "相聲",
+      "status": "locked",
+      "note": "使用者拍板 S8：保留神櫻原譯『相聲』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "手办",
+      "tw": "模型",
+      "status": "locked",
+      "note": "單一鎖定『模型』（JP フィギュア）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "警备员",
+      "tw": "警衛",
+      "status": "locked",
+      "note": "統一『警衛』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "借口",
+      "tw": "藉口",
+      "status": "locked",
+      "note": "台標標準字形『藉口』（37 次）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "哪儿",
+      "tw": "哪裏",
+      "status": "locked",
+      "note": "預設拍板 T14：去兒化→『哪裏』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "这儿",
+      "tw": "這裏",
+      "status": "locked",
+      "note": "預設拍板 T14：去兒化→『這裏』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "那儿",
+      "tw": "那裏",
+      "status": "locked",
+      "note": "預設拍板 T14：去兒化→『那裏』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "一点儿",
+      "tw": "一點",
+      "status": "locked",
+      "note": "預設拍板 T14：去兒化→『一點』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "咱们",
+      "tw": "我們",
+      "status": "locked",
+      "note": "預設拍板 T14：去北方腔→『我們』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "干嘛",
+      "tw": "幹嘛",
+      "status": "locked",
+      "note": "統一『幹嘛』（神櫻混用『干嘛』111 vs『干吗』22）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "干吗",
+      "tw": "幹嘛",
+      "status": "locked",
+      "note": "統一『幹嘛』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "啥",
+      "tw": "什麼",
+      "status": "locked",
+      "note": "預設拍板 T14：視角色口吻轉『什麼』或保留粗獷語氣",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "丫头",
+      "tw": "丫頭",
+      "status": "locked",
+      "note": "保留（113次，符合日文 ガキ/小娘 語氣）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "楼顶",
+      "tw": "天台",
+      "status": "locked",
+      "note": "使用者拍板 T9：學校屋上統一『天台』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "屋顶",
+      "tw": "天台",
+      "status": "locked",
+      "note": "使用者拍板 T9：學校屋上統一『天台』（民宅屋頂視語境保留『屋頂』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "年菜",
+      "tw": "年菜",
+      "status": "locked",
+      "note": "使用者拍板 T11：單一鎖定『年菜』（おせち料理可視語境人工保留『御節料理』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "年夜饭",
+      "tw": "年菜",
+      "status": "locked",
+      "note": "使用者拍板 T11：單一鎖定『年菜』（おせち料理可視語境人工保留『御節料理』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "艾西娅",
+      "tw": "艾西亞",
+      "status": "locked",
+      "note": "使用者拍板 C3",
+      "series_scope": [
+        "D.C.II"
+      ]
+    },
+    {
+      "cn": "公布",
+      "tw": "公佈",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "宣布",
+      "tw": "宣佈",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "布置",
+      "tw": "佈置",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "发布",
+      "tw": "發佈",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "分布",
+      "tw": "分佈",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "遍布",
+      "tw": "遍佈",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "布满",
+      "tw": "佈滿",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "密布",
+      "tw": "密佈",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "散布",
+      "tw": "散佈",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "布景",
+      "tw": "佈景",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "布告",
+      "tw": "佈告",
+      "status": "locked",
+      "note": "使用者拍板 T6",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "家伙",
+      "tw": "家伙",
+      "status": "locked",
+      "note": "使用者拍板 T5：保持『家伙』（勿轉『傢伙』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "秘密",
+      "tw": "秘密",
+      "status": "locked",
+      "note": "使用者拍板 T4：保持『秘密』（勿轉『祕密』）",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "逗哏",
+      "tw": "逗哏",
+      "status": "locked",
+      "note": "使用者拍板 S8：保留神櫻原譯",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "捧哏",
+      "tw": "捧哏",
+      "status": "locked",
+      "note": "使用者拍板 S8：保留神櫻原譯",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    },
+    {
+      "cn": "附校",
+      "tw": "附屬",
+      "status": "locked",
+      "note": "使用者拍板 T10：『風見學園附屬』/『附屬』",
+      "series_scope": [
+        "D.C.",
+        "D.C.II",
+        "D.C.III"
+      ]
+    }
+  ],
+  "homographs_watch": [
+    {
+      "cn_char": "了",
+      "candidates": [
+        "了"
+      ],
+      "rule": "簡繁同形（注意『瞭』僅用於明瞭/瞭望，語料幾乎全為『了』）",
+      "status": "watch"
+    },
+    {
+      "cn_char": "么",
+      "candidates": [
+        "麼",
+        "么"
+      ],
+      "rule": "絕大多數為『什麼/那麼/怎麼/這麼/多麼』→『麼』；僅『么妹/么弟/么喝(吆喝)』例外",
+      "status": "watch"
+    },
+    {
+      "cn_char": "着",
+      "candidates": [
+        "着",
+        "著"
+      ],
+      "rule": "【使用者鎖定 T2】全篇統一用『着』（13,175 次；勿轉『著』）；僅書面『zhù』詞保留『著』（實測語料僅 8 處：顯著/著稱/自著/漢頓著/執著）",
+      "status": "locked"
+    },
+    {
+      "cn_char": "为",
+      "candidates": [
+        "為",
+        "爲"
+      ],
+      "rule": "統一使用台標標準字形『為』(U+70BA)，勿混用『爲』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "出",
+      "candidates": [
+        "出",
+        "齣"
+      ],
+      "rule": "動詞/方位『出』；僅戲劇量詞『一齣戲』用『齣』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "里",
+      "candidates": [
+        "裏",
+        "里"
+      ],
+      "rule": "【使用者鎖定 T3】空間義統一用『裏』（OpenCC『裡→裏』覆寫！）；距離/人名/外來語維持『里』（實測：里奧442、卡路里10、萬里7、千里6、公里4、歇斯底里3、伊賀之里、故里）",
+      "status": "locked"
+    },
+    {
+      "cn_char": "后",
+      "candidates": [
+        "後",
+        "后"
+      ],
+      "rule": "時間/方位（然後/之後/最後/以後/背後/後面/後悔/後輩）→『後』；君主/稱號（皇后/太后/天后）→『后』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "回",
+      "candidates": [
+        "回",
+        "迴"
+      ],
+      "rule": "幾乎全用『回』（回來/回去/回答/回家/回憶）；少數『迴路/迴廊/輪迴/巡迴/迂迴』→『迴』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "家",
+      "candidates": [
+        "家"
+      ],
+      "rule": "【使用者鎖定 T5】『家伙』(901 次) 維持『家伙』（勿轉『傢伙』）；其餘維持『家』",
+      "status": "locked"
+    },
+    {
+      "cn_char": "只",
+      "candidates": [
+        "只",
+        "隻"
+      ],
+      "rule": "副詞（只是/只有/只要/只能/只好/只剩/只見）→『只』；量詞（一隻/那隻/這隻/幾隻）→『隻』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "像",
+      "candidates": [
+        "像",
+        "象"
+      ],
+      "rule": "神櫻混用『好象』(312次誤字！) 與『好像』(1,374次)！必須全部修回『好像』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "向",
+      "candidates": [
+        "向",
+        "嚮"
+      ],
+      "rule": "方向『向』；僅『嚮往』→『嚮』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "长",
+      "candidates": [
+        "長"
+      ],
+      "rule": "基本一對一『長』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "并",
+      "candidates": [
+        "並",
+        "併"
+      ],
+      "rule": "副詞/杉並（並不/並非/並且/杉並）→『並』；合併/併發/一併→『併』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "发",
+      "candidates": [
+        "發",
+        "髮"
+      ],
+      "rule": "毛髮（頭髮/長髮/短髮/金髮/黑髮/髮夾/髮帶/理髮）→『髮』；其餘動作（發生/發現/發出/出發/發呆/發燒/發展）→『發』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "面",
+      "candidates": [
+        "面",
+        "麵"
+      ],
+      "rule": "食物（拉麵/泡麵/杯麵/麵條/麵包/烏龍麵/素麵/麵粉）→『麵』；方位/神情（前面/後面/裡面/見面/面對/畫面）→『面』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "当",
+      "candidates": [
+        "當",
+        "噹"
+      ],
+      "rule": "幾乎全『當』；擬聲詞『叮噹』→『噹』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "才",
+      "candidates": [
+        "才",
+        "纔"
+      ],
+      "rule": "台灣現行標準統一用『才』（剛才/才是/才能/天才），無需轉古體『纔』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "别",
+      "candidates": [
+        "別",
+        "彆"
+      ],
+      "rule": "絕大多數『別』；『彆扭』→『彆』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "表",
+      "candidates": [
+        "表",
+        "錶"
+      ],
+      "rule": "表情/表現/表面→『表』；手錶/鐘錶/儀錶→『錶』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "系",
+      "candidates": [
+        "係",
+        "系",
+        "繫"
+      ],
+      "rule": "『關係』→『係』；『聯繫/繫好/繫著/繫上/維繫』→『繫』；『系統/系列/體系/治癒系/視覺系』→『系』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "喂",
+      "candidates": [
+        "餵",
+        "喂"
+      ],
+      "rule": "打招呼『喂！』→『喂』；進食『餵食/餵給』→『餵』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "准",
+      "candidates": [
+        "準",
+        "准"
+      ],
+      "rule": "準備/不準/準確/準時/水準/瞄準/標準/基準→『準』；批准/准許/准予→『准』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "伙",
+      "candidates": [
+        "伙",
+        "夥"
+      ],
+      "rule": "【使用者鎖定 T5】『家伙』(901 次) 維持『家伙』（勿轉『傢伙』）；『夥伴』(70 次) 維持『夥伴』",
+      "status": "locked"
+    },
+    {
+      "cn_char": "干",
+      "candidates": [
+        "乾",
+        "幹"
+      ],
+      "rule": "乾燥/乾淨/煮乾/擦乾/乾杯/乾脆/餅乾→『乾』；幹嘛/幹嗎/幹什麼/幹勁/幹活/樹幹/能幹→『幹』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "离",
+      "candidates": [
+        "離"
+      ],
+      "rule": "一對一『離』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "象",
+      "candidates": [
+        "象",
+        "像"
+      ],
+      "rule": "重點警示！語料含 312 次誤植『好象』→『好像』；另『想像』(85) vs『想象』(207) 統一為『想像』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "注",
+      "candidates": [
+        "注",
+        "註"
+      ],
+      "rule": "注意/注視/傾注/注入/專注→『注』；註解/註冊/註釋/備註→『註』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "几",
+      "candidates": [
+        "幾",
+        "几"
+      ],
+      "rule": "幾乎/幾個/幾天/幾次/幾時/幾分/幾步→『幾』；茶几→『几』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "尽",
+      "candidates": [
+        "盡",
+        "儘"
+      ],
+      "rule": "儘管/儘量/儘早/儘快→『儘』；竭盡/盡是/無盡/盡力→『盡』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "周",
+      "candidates": [
+        "周",
+        "週"
+      ],
+      "rule": "周圍/四周/周折/周到→『周』；每週/一週/週末/週年→『週』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "托",
+      "candidates": [
+        "託",
+        "托"
+      ],
+      "rule": "拜託/託你/託付/委託/寄託/託福→『託』；托盤/襯托/烘托/摩托車→『托』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "识",
+      "candidates": [
+        "識"
+      ],
+      "rule": "一對一『識』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "床",
+      "candidates": [
+        "床",
+        "牀"
+      ],
+      "rule": "台版標準用『床』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "愿",
+      "candidates": [
+        "願"
+      ],
+      "rule": "一對一『願』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "恶",
+      "candidates": [
+        "惡",
+        "噁"
+      ],
+      "rule": "惡意/惡作劇/惡劣→『惡』；噁心→『噁』（語料有『恶心难受』！）",
+      "status": "watch"
+    },
+    {
+      "cn_char": "制",
+      "candidates": [
+        "製",
+        "制"
+      ],
+      "rule": "製作/製造/自製/複製/錄製/定制→『製』；控制/制止/抑制/克制/制服/強制/限制/制度/體制→『制』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "沉",
+      "candidates": [
+        "沉",
+        "沈"
+      ],
+      "rule": "沉默/沉重/沉睡/消沉/沉浸/陰沉/沉思→『沉』；僅姓氏『沈』用『沈』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "困",
+      "candidates": [
+        "困",
+        "睏"
+      ],
+      "rule": "困難/困惑/圍困→『困』；發睏/好睏/愛睏→『睏』（注意語料有『发困起来』！）",
+      "status": "watch"
+    },
+    {
+      "cn_char": "板",
+      "candidates": [
+        "板",
+        "闆"
+      ],
+      "rule": "黑板/木板/板橋→『板』；老闆→『闆』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "复",
+      "candidates": [
+        "復",
+        "複"
+      ],
+      "rule": "恢復/回復/復活/報復/復仇/復甦→『復』；重複/複雜/反覆(複)/複印/複習/複製→『複』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "游",
+      "candidates": [
+        "遊",
+        "游"
+      ],
+      "rule": "遊戲/遊樂場/遊玩/遊擊/遊蕩/遊離/郊遊/旅遊/遊行→『遊』；游泳/上游/下游→『游』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "松",
+      "candidates": [
+        "鬆",
+        "松"
+      ],
+      "rule": "輕鬆/放鬆/鬆開/鬆弛/鬆懈/寬鬆/蓬鬆/鬆餅/鬆口/鬆手→『鬆』；松樹/松鼠→『松』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "击",
+      "candidates": [
+        "擊"
+      ],
+      "rule": "一對一『擊』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "双",
+      "candidates": [
+        "雙"
+      ],
+      "rule": "一對一『雙』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "台",
+      "candidates": [
+        "台"
+      ],
+      "rule": "【使用者鎖定 T1】全篇統一用『台』（台詞/舞台/平台/講台/櫃台/台階/天台，351 次；勿轉『臺』）",
+      "status": "locked"
+    },
+    {
+      "cn_char": "钟",
+      "candidates": [
+        "鐘",
+        "鍾"
+      ],
+      "rule": "分鐘/鬧鐘/時鐘/鐘聲/鐘樓/鐘錶→『鐘』；鍾情/鍾愛→『鍾』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "零",
+      "candidates": [
+        "零"
+      ],
+      "rule": "一對一『零』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "据",
+      "candidates": [
+        "據"
+      ],
+      "rule": "一對一『據』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "划",
+      "candidates": [
+        "劃",
+        "畫"
+      ],
+      "rule": "計畫/企劃/規劃/策劃/劃分/划算/劃傷→『劃』；比劃/刻劃→『劃』或『畫』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "须",
+      "candidates": [
+        "須",
+        "鬚"
+      ],
+      "rule": "必須/無須/須知→『須』；鬍鬚/觸鬚→『鬚』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "克",
+      "candidates": [
+        "克",
+        "剋"
+      ],
+      "rule": "克制/休克/巧克力→『克』；剋星/相剋→『剋』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "适",
+      "candidates": [
+        "適"
+      ],
+      "rule": "一對一『適』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "险",
+      "candidates": [
+        "險"
+      ],
+      "rule": "一對一『險』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "尝",
+      "candidates": [
+        "嚐",
+        "嘗"
+      ],
+      "rule": "品嚐/嚐味道→『嚐』；未嘗/何嘗/嘗到→『嘗』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "秘",
+      "candidates": [
+        "秘"
+      ],
+      "rule": "【使用者鎖定 T4】全篇統一用『秘』（秘密 155 次；勿轉『祕』）",
+      "status": "locked"
+    },
+    {
+      "cn_char": "斗",
+      "candidates": [
+        "鬥",
+        "斗"
+      ],
+      "rule": "戰鬥/鬥爭/格鬥/鬥志/奮鬥/決鬥/鬥嘴→『鬥』；斗篷/北斗/漏斗→『斗』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "累",
+      "candidates": [
+        "累",
+        "纍"
+      ],
+      "rule": "疲累/連累/累加/累積→『累』；纍纍→『纍』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "冬",
+      "candidates": [
+        "冬"
+      ],
+      "rule": "一對一『冬』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "冲",
+      "candidates": [
+        "衝",
+        "沖"
+      ],
+      "rule": "衝擊/衝刺/衝動/衝進/衝出/衝著/衝突/緩衝→『衝』；沖洗/沖澡/沖茶/沖咖啡→『沖』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "致",
+      "candidates": [
+        "致",
+        "緻"
+      ],
+      "rule": "導致/一致/大致/致謝→『致』；細緻/精緻/別緻→『緻』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "极",
+      "candidates": [
+        "極"
+      ],
+      "rule": "一對一『極』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "借",
+      "candidates": [
+        "借",
+        "藉"
+      ],
+      "rule": "借用/借給/借錢/借宿/借書/借走→『借』；藉口(37次!)/藉助/藉此/慰藉/憑藉→『藉』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "术",
+      "candidates": [
+        "術"
+      ],
+      "rule": "一對一『術』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "词",
+      "candidates": [
+        "詞"
+      ],
+      "rule": "一對一『詞』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "布",
+      "candidates": [
+        "佈",
+        "布"
+      ],
+      "rule": "【使用者鎖定 T6】動詞/抽象義用『佈』（公佈/宣佈/佈置/發佈/分佈/遍佈/佈滿/密佈/散佈/佈景/佈告/頒佈/佈署/佈局）；實物布料與擬聲詞維持『布』（布丁/布偶/畫布/桌布/抹布/布料/兜襠布/布谷鳥/瀑布）",
+      "status": "locked"
+    },
+    {
+      "cn_char": "赞",
+      "candidates": [
+        "讚"
+      ],
+      "rule": "一對一『讚』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "曲",
+      "candidates": [
+        "曲"
+      ],
+      "rule": "一對一『曲』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "联",
+      "candidates": [
+        "聯"
+      ],
+      "rule": "一對一『聯』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "脏",
+      "candidates": [
+        "臟",
+        "髒"
+      ],
+      "rule": "心臟(116次)/內臟/肝臟→『臟』；骯髒(11次)/弄髒/很髒/髒衣服/髒話→『髒』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "余",
+      "candidates": [
+        "餘",
+        "余"
+      ],
+      "rule": "多餘/其餘/剩餘/餘地/業餘/有餘→『餘』；僅古文自稱/姓氏『余』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "万",
+      "candidates": [
+        "萬"
+      ],
+      "rule": "一對一『萬』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "舍",
+      "candidates": [
+        "捨",
+        "舍"
+      ],
+      "rule": "校舍(78次)/宿舍(2次)→『舍』；捨棄/捨不得/難捨/捨命/取捨→『捨』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "采",
+      "candidates": [
+        "採",
+        "采"
+      ],
+      "rule": "採取/採訪/採用/開採→『採』；神采(目無神采)/風采/興高采烈→『采』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "鲜",
+      "candidates": [
+        "鮮"
+      ],
+      "rule": "一對一『鮮』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "卷",
+      "candidates": [
+        "捲",
+        "卷"
+      ],
+      "rule": "捲入/捲進/捲起/捲髮/席捲→『捲』；試卷/卷首/畫卷/一卷→『卷』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "汤",
+      "candidates": [
+        "湯"
+      ],
+      "rule": "一對一『湯』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "占",
+      "candidates": [
+        "佔",
+        "占"
+      ],
+      "rule": "佔用/獨佔/佔有/佔據/佔領/佔便宜→『佔』；占卜(17次)→『占』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "豆",
+      "candidates": [
+        "豆"
+      ],
+      "rule": "一對一『豆』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "稳",
+      "candidates": [
+        "穩"
+      ],
+      "rule": "一對一『穩』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "获",
+      "candidates": [
+        "獲"
+      ],
+      "rule": "一對一『獲』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "升",
+      "candidates": [
+        "升",
+        "昇"
+      ],
+      "rule": "升學/提升/躍升/升溫/公升→『升』；旭日東昇→『昇』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "签",
+      "candidates": [
+        "簽",
+        "籤"
+      ],
+      "rule": "抽籤(23次)/神籤(10次)/空籤/吉籤/凶籤/竹籤/牙籤→『籤』；簽名/簽字/標籤/便籤/簽收→『簽』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "蒙",
+      "candidates": [
+        "濛",
+        "矇",
+        "蒙"
+      ],
+      "rule": "矇混(過去)→『矇』；濛濛→『濛』；蒙受/蒙上→『蒙』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "历",
+      "candidates": [
+        "歷",
+        "曆"
+      ],
+      "rule": "經歷(35次)/歷史(28次)/來歷/學歷→『歷』；日曆(4次)/農曆/公曆/西曆→『曆』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "钻",
+      "candidates": [
+        "鑽"
+      ],
+      "rule": "一對一『鑽』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "旋",
+      "candidates": [
+        "旋"
+      ],
+      "rule": "一對一『旋』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "秋",
+      "candidates": [
+        "秋",
+        "鞦"
+      ],
+      "rule": "『秋千』(3次)→『鞦韆』；季節/春秋/千秋→『秋』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "折",
+      "candidates": [
+        "折",
+        "摺"
+      ],
+      "rule": "折斷/曲折/波折/周折/折磨/折騰/折返/轉折→『折』；摺疊/摺紙/存摺→『摺』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "千",
+      "candidates": [
+        "千",
+        "韆"
+      ],
+      "rule": "『秋千』(3次)→『鞦韆』；其餘數詞→『千』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "纤",
+      "candidates": [
+        "纖"
+      ],
+      "rule": "一對一『纖』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "启",
+      "candidates": [
+        "啟"
+      ],
+      "rule": "一對一『啟』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "云",
+      "candidates": [
+        "雲",
+        "云"
+      ],
+      "rule": "白雲/烏雲/雲朵/雲層/雲霄/風捲殘雲→『雲』；古文『云』(說)保留『云』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "丰",
+      "candidates": [
+        "豐"
+      ],
+      "rule": "一對一『豐』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "征",
+      "candidates": [
+        "徵",
+        "征"
+      ],
+      "rule": "特徵/徵求/徵收/象徵/徵兆→『徵』；征服(20次)/出征/長征→『征』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "录",
+      "candidates": [
+        "錄"
+      ],
+      "rule": "一對一『錄』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "帅",
+      "candidates": [
+        "帥"
+      ],
+      "rule": "一對一『帥』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "范",
+      "candidates": [
+        "範",
+        "范"
+      ],
+      "rule": "範圍/防範/範本/模範/典範/範疇→『範』；僅姓氏『范』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "修",
+      "candidates": [
+        "修"
+      ],
+      "rule": "一對一『修』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "郁",
+      "candidates": [
+        "鬱"
+      ],
+      "rule": "一對一『鬱』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "刮",
+      "candidates": [
+        "颳",
+        "刮"
+      ],
+      "rule": "刮風/刮起旋風→『颳』（亦通『刮』）；刮目相看/刮去/刮鬍→『刮』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "吁",
+      "candidates": [
+        "吁",
+        "籲"
+      ],
+      "rule": "氣喘吁吁/長吁短嘆→『吁』；呼籲→『籲』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "肃",
+      "candidates": [
+        "肅"
+      ],
+      "rule": "一對一『肅』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "仆",
+      "candidates": [
+        "僕",
+        "仆"
+      ],
+      "rule": "女僕→『僕』；前仆後繼→『仆』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "朴",
+      "candidates": [
+        "樸",
+        "朴"
+      ],
+      "rule": "樸素/簡樸→『樸』；僅姓氏『朴』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "叶",
+      "candidates": [
+        "葉"
+      ],
+      "rule": "一對一『葉』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "筑",
+      "candidates": [
+        "築"
+      ],
+      "rule": "一對一『築』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "弥",
+      "candidates": [
+        "彌"
+      ],
+      "rule": "一對一『彌』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "兰",
+      "candidates": [
+        "蘭"
+      ],
+      "rule": "一對一『蘭』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "宁",
+      "candidates": [
+        "寧"
+      ],
+      "rule": "一對一『寧』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "坛",
+      "candidates": [
+        "壇",
+        "罈"
+      ],
+      "rule": "講壇/花壇/論壇→『壇』；酒罈→『罈』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "污",
+      "candidates": [
+        "汙",
+        "污"
+      ],
+      "rule": "台灣教育部標準『汙染/汙漬/玷汙』，但民間亦常用『污染』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "御",
+      "candidates": [
+        "御",
+        "禦"
+      ],
+      "rule": "御用/御手洗/御宅→『御』；防禦/抵禦→『禦』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "饥",
+      "candidates": [
+        "飢",
+        "饑"
+      ],
+      "rule": "飢餓/飢腸轆轆→『飢』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "症",
+      "candidates": [
+        "症",
+        "癥"
+      ],
+      "rule": "重症/症狀→『症』；癥結→『癥』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "咨",
+      "candidates": [
+        "諮"
+      ],
+      "rule": "一對一『諮』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "谷",
+      "candidates": [
+        "谷",
+        "穀"
+      ],
+      "rule": "山谷/深谷/谷底/低谷/車谷/布谷鳥→『谷』；五穀→『穀』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "朱",
+      "candidates": [
+        "朱",
+        "硃"
+      ],
+      "rule": "朱紅/朱古力→『朱』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "榨",
+      "candidates": [
+        "榨",
+        "搾"
+      ],
+      "rule": "榨出/榨取/榨乾→『榨』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "咸",
+      "candidates": [
+        "鹹",
+        "咸"
+      ],
+      "rule": "鹹淡/鹹澀/鹹菜/鹹味→『鹹』；古文『咸』(皆)保留",
+      "status": "watch"
+    },
+    {
+      "cn_char": "淀",
+      "candidates": [
+        "澱",
+        "淀"
+      ],
+      "rule": "積澱/沉澱→『澱』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "杜",
+      "candidates": [
+        "杜"
+      ],
+      "rule": "一對一『杜』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "锈",
+      "candidates": [
+        "鏽"
+      ],
+      "rule": "一對一『鏽』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "岳",
+      "candidates": [
+        "岳",
+        "嶽"
+      ],
+      "rule": "岳父→『岳』；山嶽信仰→『嶽』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "姜",
+      "candidates": [
+        "薑",
+        "姜"
+      ],
+      "rule": "生薑燒→『薑』；僅姓氏『姜』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "卤",
+      "candidates": [
+        "魯",
+        "滷"
+      ],
+      "rule": "神櫻『卤莽』(2次)應為『魯莽』！料理用『滷』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "藤",
+      "candidates": [
+        "藤"
+      ],
+      "rule": "一對一『藤』",
+      "status": "watch"
+    },
+    {
+      "cn_char": "砖",
+      "candidates": [
+        "磚"
+      ],
+      "rule": "一對一『磚』",
+      "status": "watch"
+    }
+  ],
+  "forbidden_cn_residuals": [
+    "这",
+    "来",
+    "说",
+    "个",
+    "样",
+    "为",
+    "会",
+    "吗",
+    "过",
+    "学",
+    "话",
+    "时",
+    "们",
+    "还",
+    "对",
+    "开",
+    "点",
+    "觉",
+    "义",
+    "梦",
+    "边",
+    "间",
+    "现",
+    "恋",
+    "虽",
+    "樱",
+    "从",
+    "经",
+    "长",
+    "无",
+    "发",
+    "头",
+    "声",
+    "实",
+    "见",
+    "动",
+    "让",
+    "给",
+    "该",
+    "问",
+    "进",
+    "脸",
+    "关",
+    "纪",
+    "终",
+    "总",
+    "变",
+    "呜",
+    "难",
+    "紧",
+    "应",
+    "结",
+    "错",
+    "谢",
+    "兴",
+    "请",
+    "东",
+    "欢",
+    "视",
+    "饭",
+    "记",
+    "认",
+    "办",
+    "题",
+    "轻",
+    "爱",
+    "诞",
+    "张",
+    "带",
+    "传",
+    "备",
+    "谁",
+    "强",
+    "处",
+    "风",
+    "帮",
+    "场",
+    "娅",
+    "类",
+    "约",
+    "绝",
+    "随",
+    "温",
+    "岛",
+    "连",
+    "线",
+    "马",
+    "昼",
+    "红",
+    "担",
+    "烦",
+    "电",
+    "园",
+    "业",
+    "议",
+    "师",
+    "节",
+    "讨",
+    "亲",
+    "尽",
+    "单",
+    "续",
+    "装",
+    "热",
+    "断",
+    "脑",
+    "试",
+    "较",
+    "毕",
+    "级",
+    "厌",
+    "识",
+    "响",
+    "练",
+    "树",
+    "闹",
+    "态",
+    "员",
+    "渐",
+    "达",
+    "伤",
+    "远",
+    "语",
+    "状",
+    "顺",
+    "恶",
+    "选",
+    "参",
+    "数",
+    "继",
+    "蓝",
+    "调",
+    "谈",
+    "细",
+    "楼",
+    "换",
+    "课",
+    "吓",
+    "烧",
+    "计",
+    "挥",
+    "报",
+    "闲",
+    "运",
+    "卖",
+    "简",
+    "写",
+    "击",
+    "忆",
+    "双",
+    "团",
+    "诉",
+    "迟",
+    "仅",
+    "责",
+    "画",
+    "称",
+    "飞",
+    "叹",
+    "负",
+    "独",
+    "观",
+    "炉",
+    "戏",
+    "俩",
+    "顾",
+    "国",
+    "纯",
+    "车",
+    "灵",
+    "顶",
+    "摆",
+    "扫",
+    "际",
+    "显",
+    "闻",
+    "险",
+    "尝",
+    "势",
+    "杂",
+    "阳",
+    "飘",
+    "遗",
+    "弃",
+    "条",
+    "隐",
+    "务",
+    "设",
+    "寻",
+    "妈",
+    "丽",
+    "泽",
+    "尔",
+    "惯",
+    "压",
+    "拥",
+    "闭",
+    "抚",
+    "奋",
+    "笔",
+    "误",
+    "递",
+    "贴",
+    "则",
+    "暂",
+    "钱",
+    "术",
+    "图",
+    "铃",
+    "词",
+    "产",
+    "牵",
+    "败",
+    "费",
+    "仓",
+    "厨",
+    "罗",
+    "桥",
+    "输",
+    "馆",
+    "环",
+    "读",
+    "弹",
+    "医",
+    "赞",
+    "杀",
+    "广",
+    "饰",
+    "湿",
+    "锅",
+    "联",
+    "饼",
+    "缘",
+    "规",
+    "缓",
+    "购",
+    "纸",
+    "坚",
+    "灯",
+    "闷",
+    "鱼",
+    "积",
+    "区",
+    "释",
+    "摊",
+    "净",
+    "饱",
+    "扬",
+    "训",
+    "娇",
+    "爷",
+    "项",
+    "厅",
+    "养",
+    "导",
+    "锁",
+    "标",
+    "夹",
+    "敌",
+    "验",
+    "盘",
+    "缩",
+    "倾",
+    "阴",
+    "专",
+    "谎",
+    "挤",
+    "镜",
+    "众",
+    "残",
+    "稳",
+    "领",
+    "获",
+    "绪",
+    "猫",
+    "贵",
+    "润",
+    "虚",
+    "碍",
+    "违",
+    "权",
+    "诚",
+    "详",
+    "绕",
+    "币",
+    "归",
+    "诱",
+    "鸡",
+    "圆",
+    "签",
+    "监",
+    "夺",
+    "属",
+    "询",
+    "针",
+    "资",
+    "颜",
+    "裤",
+    "庆",
+    "历",
+    "罢",
+    "缝",
+    "钥",
+    "涨",
+    "饮",
+    "赌",
+    "酱",
+    "凉",
+    "额",
+    "质",
+    "遥",
+    "跃",
+    "横",
+    "频",
+    "鸟",
+    "纷",
+    "协",
+    "织",
+    "营",
+    "雾",
+    "药",
+    "窥",
+    "妇",
+    "逻",
+    "辈",
+    "钮",
+    "彻",
+    "谋",
+    "鸣",
+    "侧",
+    "块",
+    "竞",
+    "执",
+    "枪",
+    "愤",
+    "顿",
+    "检",
+    "统",
+    "迈",
+    "银",
+    "忧",
+    "赖",
+    "络",
+    "钢",
+    "启",
+    "绩",
+    "键",
+    "烫",
+    "损",
+    "唤",
+    "汉",
+    "惩",
+    "录",
+    "帅",
+    "笼",
+    "铁",
+    "艳",
+    "艺",
+    "岁",
+    "纠",
+    "宽",
+    "绵",
+    "绘",
+    "赏",
+    "阶",
+    "载",
+    "维",
+    "叠",
+    "拟",
+    "废",
+    "创",
+    "龄",
+    "灭",
+    "编",
+    "镇",
+    "劝",
+    "销",
+    "伪",
+    "龙",
+    "扩",
+    "闯",
+    "贺",
+    "订",
+    "筹",
+    "灾",
+    "齿",
+    "肠",
+    "腾",
+    "绊",
+    "胶",
+    "览",
+    "偿",
+    "赢",
+    "伦",
+    "贝",
+    "恳",
+    "肃",
+    "骂",
+    "阅",
+    "贪",
+    "垫",
+    "货",
+    "顽",
+    "邻",
+    "叶",
+    "栏",
+    "档",
+    "炼",
+    "献",
+    "鸭",
+    "牺",
+    "审",
+    "哑",
+    "谨",
+    "谜",
+    "琐",
+    "嘘",
+    "库",
+    "励",
+    "陆",
+    "尘",
+    "穷",
+    "贯",
+    "搅",
+    "译",
+    "陈",
+    "诗",
+    "晓",
+    "龟",
+    "孙",
+    "疯",
+    "聪",
+    "讯",
+    "辉",
+    "骄",
+    "绿",
+    "虾",
+    "贼",
+    "绑",
+    "驾",
+    "纹",
+    "迁",
+    "厢",
+    "舱",
+    "沟",
+    "娱",
+    "剂",
+    "绫",
+    "斩",
+    "赔",
+    "谦",
+    "堕",
+    "兽",
+    "骤",
+    "贱",
+    "财",
+    "毁",
+    "绒",
+    "钩",
+    "宾",
+    "谊",
+    "壳",
+    "粮",
+    "铅",
+    "栋",
+    "锋",
+    "践",
+    "诺",
+    "邮",
+    "贤",
+    "贡",
+    "鲁",
+    "敛",
+    "袜",
+    "锦",
+    "轿",
+    "蚁",
+    "贷",
+    "俭",
+    "砖",
+    "账",
+    "蝇",
+    "刘",
+    "疮",
+    "屿",
+    "好象",
+    "倒蹋",
+    "卤莽",
+    "够戗"
+  ]
+}

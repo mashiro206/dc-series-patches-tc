@@ -1,0 +1,53 @@
+# GitHub Public Export - ignore release artifacts, game files, fonts, saves, and temp data
+release_assets/
+*.zip
+*.7z
+*.rar
+
+# Game binaries, media, scripts, and archives
+*.exe
+*.EXE
+!tools/bin/xdelta3.exe
+*.dll
+*.mes
+*.crx
+*.CRX
+*.crm
+*.pck
+*.PCK
+*.dat
+*.DAT
+*.assets
+*.resS
+*.mpg
+*.MPG
+*.mp4
+*.avi
+*.wmv
+*.ogg
+*.wav
+*.pcm
+
+# Fonts (keep external references only; never commit commercial or oversized fonts)
+*.ttf
+*.TTF
+*.otf
+*.OTF
+*.ttc
+*.TTC
+
+# Saves, backups, and working dirs
+_zhtw_backup/
+Save/
+SaveData/
+saveData/
+*.sav
+work/
+tmp/
+temp/
+*.bak
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

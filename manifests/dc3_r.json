@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "game_id": "dc3_r",
+  "title": "D.C.III R ~X-rated~",
+  "version": "1.0.0",
+  "engine": "Unity 5.5.0f3 / UTF-8 CircusScr1.0 (1024x576)",
+  "base_edition": "MangaGamer Unity 5.5.0f3 + 2023 CN Patch (DC3R cn)",
+  "launch_note": "Launch DC3.exe directly (no Locale Emulator required).",
+  "font_requirement": "No system font required (4096x4096 MsyhCHT Bold SDF atlas is patched into sharedassets0.assets via xdelta3).",
+  "excluded_note": "StreamingAssets/subtitles and all original media/movies remain untouched.",
+  "generated_at": "2026-12-29T14:17:47.089599+00:00",
+  "stats": {
+    "total_entries": 6,
+    "xdelta_count": 6,
+    "keep_source_count": 0,
+    "direct_copy_count": 0,
+    "raw_target_bytes": 204916675,
+    "total_delta_bytes": 94077304
+  },
+  "legacy_files_to_remove_if_present": [],
+  "entries": [
+    {
+      "action": "xdelta",
+      "source_path": "DC3_Data/globalgamemanagers",
+      "source_sha256": "8b0a36dcf3a656516897dfe2385d1facb5ea274e4b26b16e583cc45576946cd1",
+      "source_size": 41508,
+      "target_path": "DC3_Data/globalgamemanagers",
+      "target_sha256": "df52a76247faa3a0ebeaae9b092e1860c56462660bee736fdc0ee7d1ff9a7762",
+      "target_size": 41508,
+      "patch_file": "deltas/DC3_Data/globalgamemanagers.xdelta",
+      "patch_sha256": "c5b563a38dc28a3e0bfc054bd18a3e7b28d83103ea1f6bfec0bf3492af0090dd",
+      "patch_size": 210
+    },
+    {
+      "action": "xdelta",
+      "source_path": "DC3_Data/Managed/Assembly-CSharp.dll",
+      "source_sha256": "19bd91ed62f22e2c95dd3ffa944a9d97a76ef22a7b9e222503cfdc3225795c31",
+      "source_size": 257536,
+      "target_path": "DC3_Data/Managed/Assembly-CSharp.dll",
+      "target_sha256": "5d682e5ddfa24ea7bd48861993374f62b7eb3421bcd69905835fc8f5855b6275",
+      "target_size": 257536,
+      "patch_file": "deltas/DC3_Data/Managed/Assembly-CSharp.dll.xdelta",
+      "patch_sha256": "90d1bade796e35dcad21eb7b9fcad1a3c425f542a6aa00ef4444bdbe7d431ec0",
+      "patch_size": 4058
+    },
+    {
+      "action": "xdelta",
+      "source_path": "DC3_Data/sharedassets0.assets",
+      "source_sha256": "a2d1c315765cf263488d509502724d3ea3f15609a4889d75484fc8af50e5a9be",
+      "source_size": 17034444,
+      "target_path": "DC3_Data/sharedassets0.assets",
+      "target_sha256": "1c6a61b2d1107ee3549d683c5328fac37a7c9b7288d53f633f5e4acdf7f2dc69",
+      "target_size": 17054860,
+      "patch_file": "deltas/DC3_Data/sharedassets0.assets.xdelta",
+      "patch_sha256": "1bc450fdb195b95d69830034687442b363255cbcca681973e203bbe1b577239f",
+      "patch_size": 3850778
+    },
+    {
+      "action": "xdelta",
+      "source_path": "DC3_Data/StreamingAssets/bg1",
+      "source_sha256": "ca405546071387ae6fc1253fb450a7ac57bd842d5349a68b373752b3b5ce7937",
+      "source_size": 7029445,
+      "target_path": "DC3_Data/StreamingAssets/bg1",
+      "target_sha256": "ca295a4e3a03272f719c0700b1590b45edb849bbd8961bda27a960fdf31e863a",
+      "target_size": 7381217,
+      "patch_file": "deltas/DC3_Data/StreamingAssets/bg1.xdelta",
+      "patch_sha256": "b95d6e111c5c83eaf8a4923abfda4833a697b16daf2226119e35c86318147702",
+      "patch_size": 2176419
+    },
+    {
+      "action": "xdelta",
+      "source_path": "DC3_Data/StreamingAssets/script0",
+      "source_sha256": "202a0118320a1482de084790f611c394ea29b92323272552971a4effe68b9f6d",
+      "source_size": 4765373,
+      "target_path": "DC3_Data/StreamingAssets/script0",
+      "target_sha256": "dd286db7ed711db15ba33cef2e92d23b5b80aeb5277b7d356ee54c972511cb88",
+      "target_size": 7094159,
+      "patch_file": "deltas/DC3_Data/StreamingAssets/script0.xdelta",
+      "patch_sha256": "54e6e08bc0980cb198d65d48850758d838b2502d48b98b4fa409d7cbec0f4cff",
+      "patch_size": 4921771
+    },
+    {
+      "action": "xdelta",
+      "source_path": "DC3_Data/StreamingAssets/system0",
+      "source_sha256": "f0ae1e3f67faf9dcf7e96b240df15dd7b5a6d40d4743cc7a5aa2a6847e740f91",
+      "source_size": 134712324,
+      "target_path": "DC3_Data/StreamingAssets/system0",
+      "target_sha256": "f719035854568e66a1794c5f7e90741c1440d36fc485a5e69b69c896858bcaf4",
+      "target_size": 173087395,
+      "patch_file": "deltas/DC3_Data/StreamingAssets/system0.xdelta",
+      "patch_sha256": "b2bd16b083d2a966b6f180c2961bd900629738b162adcc25fa8c7e114266903d",
+      "patch_size": 83124068
+    }
+  ]
+}
