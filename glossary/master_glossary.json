@@ -10,7 +10,7 @@
     "name": "D.C. Series zh-TW Master Glossary",
     "baseline_version": "2.2-locked",
     "baseline_game": "D.C.II P.C.",
-    "baseline_source": "<dc2_pc_baseline>/glossary.json",
+    "baseline_source": "dcii_pc_zhtw_work/glossary.json",
     "encoding_default": "CP936-with-Trad",
     "locked_by": "user (post single-file HARD GATE)",
     "description": "D.C. 系列跨作品共用繁體中文鎖定詞表與字形規則基準層。各作品不得複製本檔規則，而應透過 games/<game_id>/glossary_override.json 繼承並僅宣告該作專屬覆寫與擴充。"
@@ -37,7 +37,7 @@
         "override_file": "games/dc2_pc/glossary_override.json",
         "series": "D.C.II",
         "status": "completed_baseline",
-        "note": "原基準作（完整 372 組說話者表與 D.C.II P.C. 專屬修復見 <dc2_pc_baseline>/glossary.json，唯讀參考）"
+        "note": "原基準作（完整 372 組說話者表與 D.C.II P.C. 專屬修復見 dcii_pc_zhtw_work/glossary.json，唯讀參考）"
       },
       "dc2_sc": {
         "override_file": "games/dc2_sc/glossary_override.json",
@@ -2480,7 +2480,7 @@
         "D.C.III"
       ],
       "note": "食品甜點『パフェ』依語境由潤飾人員譯為『聖代』；若為遊戲/作品名稱梗（如《帕露菲》/パルフェ）則保留『帕露菲』。",
-      "migration_note": "自 <dc2_pc_baseline>/glossary.json (v2.2-locked) 的 proper_nouns 移出：原鎖定規則在 Mode 2 QA 對 fst_1223_e1_nnk1/2.mes#c0002_4d 刻意保留之遊戲梗『帕露菲』造成 2 筆誤報 ERROR（見 final_report.md §三、§五）。移入 contextual_terms 後可避免自動盲替換與 Mode 2 誤報，同時保留語境指引。"
+      "migration_note": "自 dcii_pc_zhtw_work/glossary.json (v2.2-locked) 的 proper_nouns 移出：原鎖定規則在 Mode 2 QA 對 fst_1223_e1_nnk1/2.mes#c0002_4d 刻意保留之遊戲梗『帕露菲』造成 2 筆誤報 ERROR（見 final_report.md §三、§五）。移入 contextual_terms 後可避免自動盲替換與 Mode 2 誤報，同時保留語境指引。"
     },
     {
       "jp": "おせち料理",

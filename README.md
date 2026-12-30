@@ -1,19 +1,20 @@
 # D.C. 系列繁體中文補丁合集（D.C. Series Traditional Chinese Patches）
 
-《D.C.II》／《D.C.III》系列 **7 部曲繁體中文化二進位差分補丁**（`xdelta3`）。  
+《D.C.II》／《D.C.III》系列 **8 部曲繁體中文化二進位差分補丁**（`xdelta3`）。  
 本儲存庫僅收錄**安裝工具、統一詞表、技術文件與逐檔雜湊清單**；**不包含且不散佈任何遊戲本體、原版影片（`.mpg`）、原畫或商業字型檔**。
 
 > [!NOTE]
 > - 部份作品含 **18+ / NSFW** 內容，請自行斟酌下載。
 > - **補丁類型說明**：本合集屬於 **`SC→TC` 校訂＋補翻**（在既有簡中翻譯基礎上全量繁轉、統一跨作詞表、去翻譯腔潤飾、撤除舊外掛 DLL、補翻漏譯章節與選單、並重繪系統 UI 與簡介卡為原版圓體風格）。
 > - 所有壓縮包皆採 **100% `.xdelta` 純二進位差分格式**並**隨附免裝 Python 之 Windows 一鍵安裝器**（`apply_patch.bat` ＋ `apply_patch.ps1` ＋ `xdelta3.exe`），解壓雙擊即可套用並支援一鍵還原。
-> - **English Summary**: Unofficial Traditional Chinese (zh-TW) `xdelta3` binary-diff patches for 7 *Da Capo* (*D.C.II* / *D.C.III*) visual novels. Zero copyrighted game files, videos, artwork, or commercial fonts are distributed. Each release archive includes a Python-free Windows installer (`apply_patch.bat`).
+> - **English Summary**: Unofficial Traditional Chinese (zh-TW) `xdelta3` binary-diff patches for 8 *Da Capo* (*D.C.II* / *D.C.III*) visual novels. Zero copyrighted game files, videos, artwork, or commercial fonts are distributed. Each release archive includes a Python-free Windows installer (`apply_patch.bat`).
 
 ---
 
 ## 📑 目錄 / Table of Contents
 
 - [🔧 補丁列表 / Patches (`SC → TC` 校訂＋補翻)](#patches)
+  - [D.C.II Plus Communication（`dc2-pc-v1.0`）](https://github.com/mashiro206/dc-series-patches-tc/releases/tag/dc2-pc-v1.0)
   - [D.C.II Spring Celebration（`dc2-sc-v1.0`）](https://github.com/mashiro206/dc-series-patches-tc/releases/tag/dc2-sc-v1.0)
   - [D.C.II Fall in Love（`dc2-fl-v1.0`）](https://github.com/mashiro206/dc-series-patches-tc/releases/tag/dc2-fl-v1.0)
   - [D.C.II Dearest Marriage（`dc2-dm-v1.0`）](https://github.com/mashiro206/dc-series-patches-tc/releases/tag/dc2-dm-v1.0)
@@ -36,6 +37,7 @@
 
 | 遊戲名稱（VNDB） | 引擎 / 解析度 | 基底版本需求 | 啟動方式 | 補丁重點摘要 | 下載與清單 |
 | :--- | :---: | :---: | :---: | :--- | :--- |
+| **D.C.II Plus Communication**<br>([VNDB](https://vndb.org/v266)) | PC<br>`Circus DDRAW / MES v1`<br>`800×600` | 2008 神櫻簡中版<br>(`D.C.II cn`) | Locale Emulator (`zh-CN`)<br>→ `dc2pc-cn.EXE` | `SC→TC` 校訂：1,557 `.mes`＋3 `.ass` 全量繁轉潤飾、87 筆 `非公式新聞部` 與 235 鎖定異體回填、`MsyhCHT` Bold 700＋189-stride＋QoL A+B＋`.rsrc` 對話框繁化、還原乾淨 JP `logo.crx`、23 張系統／地圖 UI 重繪 | [⬇ 直接下載](https://github.com/mashiro206/dc-series-patches-tc/releases/download/dc2-pc-v1.0/dc2_pc_zhtw_v1.0.zip)<br>[Release](https://github.com/mashiro206/dc-series-patches-tc/releases/tag/dc2-pc-v1.0) · [清單](manifests/dc2_pc.json) |
 | **D.C.II Spring Celebration**<br>([VNDB](https://vndb.org/v384)) | PC<br>`Circus DDRAW / MES v1`<br>`800×600` | 乾淨 JP 原版<br>(`DC2SC jp`) | Locale Emulator (`zh-CN`)<br>→ `dc2sc_CHS.exe` | `SC→TC`＋補翻：414 `.mes` 全量繁轉潤飾、補翻未譯 `drm:kko` 線／`aft_0315_f4_otm.mes`／49 檔章節選單／342 標題、統一 `非公式新聞部`、189-stride 與 QoL A+B、15 張簡介卡＋3 張系統 UI 重繪 | [⬇ 直接下載](https://github.com/mashiro206/dc-series-patches-tc/releases/download/dc2-sc-v1.0/dc2_sc_zhtw_v1.0.zip)<br>[Release](https://github.com/mashiro206/dc-series-patches-tc/releases/tag/dc2-sc-v1.0) · [清單](manifests/dc2_sc.json) |
 | **D.C.II Fall in Love**<br>([VNDB](https://vndb.org/v2932)) | PC<br>`Circus DDRAW / MES v1`<br>`800×600` | 乾淨 JP 原版<br>(`DC2FL jp`) | Locale Emulator (`zh-CN`)<br>→ `DC2FL_chs.EXE` | `SC→TC` 校訂：390 `.mes` 全量繁轉潤飾、撤除舊 `FONTCHANGER`/`qd61.ttf` 改原生 CP936 + QoL A+B、144 組標題統一、11 張簡介卡＋18 張系統 UI 重繪、7 張 `catchy_*` 與 4 支 OP 保留 JP 原版 | [⬇ 直接下載](https://github.com/mashiro206/dc-series-patches-tc/releases/download/dc2-fl-v1.0/dc2_fl_zhtw_v1.0.zip)<br>[Release](https://github.com/mashiro206/dc-series-patches-tc/releases/tag/dc2-fl-v1.0) · [清單](manifests/dc2_fl.json) |
 | **D.C.II Dearest Marriage**<br>([VNDB](https://vndb.org/v16261)) | PC<br>`Circus DDRAW / MES v2`<br>`1024×576` | 乾淨 JP 原版<br>(`DC2DM jp`) | Locale Emulator (`zh-CN`)<br>→ `DC2DM_chs.EXE` | `SC→TC` 校訂：311 `.mes` 全量繁轉潤飾、撤除舊外掛改原生 CP936 + QoL A+B、補齊 15 筆漏轉標題與 73 曲 BGM、5 張系統 UI 重繪、3 支 OP 保留 JP 原版 | [⬇ 直接下載](https://github.com/mashiro206/dc-series-patches-tc/releases/download/dc2-dm-v1.0/dc2_dm_zhtw_v1.0.zip)<br>[Release](https://github.com/mashiro206/dc-series-patches-tc/releases/tag/dc2-dm-v1.0) · [清單](manifests/dc2_dm.json) |
@@ -44,7 +46,7 @@
 | **D.C.III With You**<br>([VNDB](https://vndb.org/v17743)) | PC<br>`Circus D3D9 / MES v4`<br>`1024×576` | 乾淨 JP 原版<br>(`DC3WY jp`) | Locale Emulator (`zh-CN`)<br>→ `DC3WY.exe` | `SC→TC` 校訂：209 `.mes` 全量繁轉潤飾、撤除 `DC3WY_CN.dll`/`cn_Data` 改原生 4 KB `.patch` + QoL A+B + 可攜式 `DataDir`、還原 `LOGO.CRX` 為乾淨 JP 原版、10 筆標題三處同步、9 張簡介卡＋22 張系統 UI 重繪 | [⬇ 直接下載](https://github.com/mashiro206/dc-series-patches-tc/releases/download/dc3-wy-v1.0/dc3_wy_zhtw_v1.0.zip)<br>[Release](https://github.com/mashiro206/dc-series-patches-tc/releases/tag/dc3-wy-v1.0) · [清單](manifests/dc3_wy.json) |
 | **D.C.III R ~X-rated~**<br>([VNDB](https://vndb.org/v6438)) | PC<br>`Unity 5.5.0f3 / UTF-8`<br>`1024×576` | MangaGamer Unity 版<br>＋2023 簡中基底 (`DC3R cn`) | **原生直接啟動**<br>`DC3.exe`（免 LE） | `SC→TC` 校訂：634 腳本／79,365 條全量繁轉潤飾、重烘 `4096×4096` Alpha8 SDF 繁中字型圖集（6,158 字模，0 缺字）、13+1 標題三處同步、還原 `gdlogo` 與 7 張片尾終卡、21 張 `system0` 系統 UI 重繪 | [⬇ 直接下載](https://github.com/mashiro206/dc-series-patches-tc/releases/download/dc3-r-v1.0/dc3_r_zhtw_v1.0.zip)<br>[Release](https://github.com/mashiro206/dc-series-patches-tc/releases/tag/dc3-r-v1.0) · [清單](manifests/dc3_r.json) |
 
-> **系列共通成果**：7 作累計審核 **472,024 條**非語音文字（`rule_fix` 5,640 條＋精修 `llm_polished` 6,054 條、`refused = 0`、`0` 筆標題分裂）；**11 支原版 JP OP `.mpg` 保留於本機原遊戲內**，不含於任何補丁包。
+> **系列共通成果**：8 作累計審核 **692,371 條**非語音文字（含 `dc2_pc` 220,347 條＋7 作 472,024 條，0 拒答、0 筆標題分裂）；**全部原版 JP OP `.mpg` 保留於本機原遊戲內**，不含於任何補丁包。
 
 ---
 
@@ -58,7 +60,7 @@
    - `[1]` 套用繁體中文化補丁（自動檢查基底 SHA256、備份原檔至 `_zhtw_backup\<game_id>\`、套用差分並驗證輸出 SHA256）
    - `[2]` 僅驗證基底檔案 SHA256（唯讀測試，不寫入任何檔案）
    - `[3]` 還原上次套用前之原版備份
-4. **（僅限 Circus 6 作 `dc2_sc`–`dc3_wy`）**：
+4. **（僅限 Circus 7 作 `dc2_pc`–`dc3_wy`）**：
    - 請自行安裝相容之 `MsyhCHT`（Microsoft YaHei CHT）字型（對話框預設 Bold 700，亦支援命令列參數 `--font-regular` 切換為 Regular 400）。
    - 使用 **Locale Emulator（`zh-CN`）** 啟動修補後的主程式。
    - `dc3_r`（Unity）無需安裝系統字型與 Locale Emulator，直接執行 `DC3.exe` 即可。
@@ -82,10 +84,12 @@ python tools/apply_patch.py --game dc2_fl --game-dir "D:\Games\DC2FL" --restore
 ## 🔐 核心基底檔案 SHA256 核驗表
 
 <details>
-<summary>點擊展開 7 作核心執行檔／封包基底與預期輸出 SHA256 核驗值（完整逐檔清單見 <code>manifests/</code>）</summary>
+<summary>點擊展開 8 作核心執行檔／封包基底與預期輸出 SHA256 核驗值（完整逐檔清單見 <code>manifests/</code>）</summary>
 
 | 作品 | 核心基底檔 | 基底 SHA256 | 補丁目標檔 | 預期輸出 SHA256 |
 | --- | --- | --- | --- | --- |
+| `dc2_pc` | `dc2pc-cn.EXE` (`1,200,128 B`) | `192fc488a1b944ff927d3489561d657ff2d0fd7e1572c82de6809e9815d39dc7` | 同左 (`1,200,128 B`) | `cbf837ea2eefeb02592c90d6f2e0894686e91a98fabe7b411a55f3bb1ca971f1` |
+| `dc2_pc` | `AdvData/GRP/SYSTEM/logo.crx` | `0d059836c4f902de632a10b0c0dc28b048134f8235df288bca4289d2ebd731f0` | 同左 (`18,916 B`) | `505c899c9a00377458ff312781806210541a72091597be89e3588bd14ee887fb` |
 | `dc2_sc` | `DC2SC.exe` (`490,496 B`) | `dd59096cc7348ffe11778d7599eb005ed42f3cb557f7be7e16c44a02c531254b` | `dc2sc_CHS.exe` (`450,560 B`) | `2e014780fccb469db9b8e909387991d2009273cfa59dd196ca4a386373e7d146` |
 | `dc2_fl` | `DC2FL.exe` (`1,395,200 B`) | `3adf5db19bdc67cb8c90e666572ba53538462d8ef461a29dddaa46671f1867f2` | `DC2FL_chs.EXE` (`1,399,296 B`) | `0b3274ad62871087839c5f0ea756c62dfeba31353f42f81f1429f2b17649ca37` |
 | `dc2_dm` | `DC2DM.EXE` (`1,009,152 B`) | `c3de2a20a35e0c9f26882226f34a1aa965d1dd6b6bb65a12bbaabe70f6f60d7d` | `DC2DM_chs.EXE` (`1,013,248 B`) | `1fd174e61fab5c0f622ddee4f79a14baee195c3491f321759c5ec108976b7a89` |
@@ -107,10 +111,10 @@ python tools/apply_patch.py --game dc2_fl --game-dir "D:\Games\DC2FL" --restore
 ## ❓ 常見問題 / FAQ
 
 - **Q1：顯示「基底 SHA256 不符」怎麼辦？**  
-  表示遊戲目錄版本與製作差分所用之基底不同（例如已裝過其他漢化補丁）。請確認為乾淨原版（`dc3_r` 為 `DC3R cn`）後再試；詳細雜湊請見 `manifests/<game_id>.json`。
+  表示遊戲目錄版本與製作差分所用之基底不同（例如已裝過其他漢化補丁）。請確認為乾淨原版（`dc2_pc` 為 2008 神櫻簡中版 `D.C.II cn`、`dc3_r` 為 `DC3R cn`）後再試；詳細雜湊請見 `manifests/<game_id>.json`。
 - **Q2：為什麼 `dc3_r` 需要 `DC3R cn` 而非 `DC3RX.exe` 日文版？**  
   `dc3_r` 採用 Unity 5.5.0f3 引擎，與日文 PC 光碟版（Circus DDRAW `DC3RX.exe`）結構完全不同，因此以 MangaGamer Unity 版＋2023 簡中補丁為差分基底；`StreamingAssets/subtitles` 維持原狀未動。
-- **Q3：Circus 6 作執行後出現方框、亂碼或字體過細？**  
+- **Q3：Circus 7 作執行後出現方框、亂碼或字體過細？**  
   請確認已使用 **Locale Emulator (`zh-CN`)** 啟動修補後 EXE，且系統已安裝相容的 `MsyhCHT` 字型。
 - **Q4：套用補丁會覆蓋存檔嗎？**  
   不會。安裝器僅處理清單內指定檔案，絕不碰觸存檔資料夾或 `%APPDATA%\Mangagamer\DaCapo3R\`。
