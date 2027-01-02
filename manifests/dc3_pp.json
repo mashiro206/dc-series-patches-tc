@@ -8,14 +8,14 @@
   "launch_note": "Run DC3PP_chs.EXE via Locale Emulator (zh-CN).",
   "font_requirement": "Install MsyhCHT (Microsoft YaHei CHT) — Bold 700 default; supports --font-regular.",
   "excluded_note": "2 JP OP .mpg videos remain untouched in base game (excluded from patch).",
-  "generated_at": "2026-12-29T14:16:26.846609+00:00",
+  "generated_at": "2027-01-02T01:33:55.096046+00:00",
   "stats": {
     "total_entries": 346,
     "xdelta_count": 344,
     "keep_source_count": 2,
     "direct_copy_count": 0,
-    "raw_target_bytes": 18410797,
-    "total_delta_bytes": 11371634
+    "raw_target_bytes": 18427181,
+    "total_delta_bytes": 11372865
   },
   "legacy_files_to_remove_if_present": [
     "DC3PP_CN.dll",
@@ -4164,11 +4164,11 @@
       "source_sha256": "f2621f02a1fe4b5321e41d8b9e0688b521c729d818d96e358d95e9d8e683197b",
       "source_size": 659456,
       "target_path": "DC3PP_chs.EXE",
-      "target_sha256": "0ccc687702d2f5015a3bd1ec0d82006647a2bea7baaa97367968d3bcd2448578",
-      "target_size": 663552,
+      "target_sha256": "a95af5114b1a728543b10d331daa47297af1796a02a2d54790cae1077fd75532",
+      "target_size": 679936,
       "patch_file": "deltas/DC3PP_chs.EXE.xdelta",
-      "patch_sha256": "7af4cc176cf58e6261211c91ba349da38369212973d9f0c47be248e63e0950d2",
-      "patch_size": 6864
+      "patch_sha256": "61e2b60c0b09b7eb0f42775591b99111fad2375d1d8232f222d516ee9c486c6c",
+      "patch_size": 8095
     }
   ]
 }

@@ -8,14 +8,14 @@
   "launch_note": "Run DC2DM_chs.EXE via Locale Emulator (zh-CN).",
   "font_requirement": "Install MsyhCHT (Microsoft YaHei CHT) — Bold 700 default; supports --font-regular.",
   "excluded_note": "3 JP OP .mpg videos remain untouched in base game (excluded from patch).",
-  "generated_at": "2026-12-29T14:16:22.454201+00:00",
+  "generated_at": "2027-01-02T01:33:50.298613+00:00",
   "stats": {
     "total_entries": 317,
     "xdelta_count": 293,
     "keep_source_count": 24,
     "direct_copy_count": 0,
-    "raw_target_bytes": 8485702,
-    "total_delta_bytes": 3144417
+    "raw_target_bytes": 8502086,
+    "total_delta_bytes": 3145762
   },
   "legacy_files_to_remove_if_present": [
     "winmm.dll",
@@ -3751,11 +3751,11 @@
       "source_sha256": "c3de2a20a35e0c9f26882226f34a1aa965d1dd6b6bb65a12bbaabe70f6f60d7d",
       "source_size": 1009152,
       "target_path": "DC2DM_chs.EXE",
-      "target_sha256": "1fd174e61fab5c0f622ddee4f79a14baee195c3491f321759c5ec108976b7a89",
-      "target_size": 1013248,
+      "target_sha256": "0fa72254c5373a25240e633ec120ae1d9ce0383bf1c990c1f15d20807a3ace48",
+      "target_size": 1029632,
       "patch_file": "deltas/DC2DM_chs.EXE.xdelta",
-      "patch_sha256": "4e4db5b41e805e4bddcd8b5d02289b1844396ef7f99b7565819184390392fbc2",
-      "patch_size": 5947
+      "patch_sha256": "85e252de7347dee4298bef17222d7949517a7777194e1557bf7f6f4443a256f5",
+      "patch_size": 7292
     }
   ]
 }

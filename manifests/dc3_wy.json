@@ -5,17 +5,17 @@
   "version": "1.0.0",
   "engine": "Circus D3D9 / MES v4 (1024x576)",
   "base_edition": "Clean JP Release (DC3WY jp)",
-  "launch_note": "Run DC3WY.exe via Locale Emulator (zh-CN).",
+  "launch_note": "Launch DC3WY.exe directly (no Locale Emulator required).",
   "font_requirement": "Install MsyhCHT (Microsoft YaHei CHT) — Bold 700 default; supports --font-regular.",
   "excluded_note": "All original JP movies/audio untouched (0 .mpg in patch).",
-  "generated_at": "2026-12-29T14:16:34.332810+00:00",
+  "generated_at": "2027-01-02T01:34:06.002809+00:00",
   "stats": {
     "total_entries": 243,
     "xdelta_count": 242,
     "keep_source_count": 1,
     "direct_copy_count": 0,
-    "raw_target_bytes": 18428685,
-    "total_delta_bytes": 14108814
+    "raw_target_bytes": 18445069,
+    "total_delta_bytes": 14110917
   },
   "legacy_files_to_remove_if_present": [
     "DC3WY_CN.dll",
@@ -2932,11 +2932,11 @@
       "source_sha256": "a739d70e63ca9d3cd3221c556a793bda76535c3de1a171fef78efd347bb93782",
       "source_size": 784384,
       "target_path": "DC3WY.exe",
-      "target_sha256": "618b1cd551c63ea03ace9b2c9ffb0cf48fef6c02d13ecbab6ea4c64287db1633",
-      "target_size": 788480,
+      "target_sha256": "c16d570da603d6def1d23d6ac75b4d81991c9a5a799f257c68f6af0c233dc38f",
+      "target_size": 804864,
       "patch_file": "deltas/DC3WY.exe.xdelta",
-      "patch_sha256": "6ad79ffe38cba54f9051da3d8287bacad0980bfaf39425534b94114589809e78",
-      "patch_size": 4604
+      "patch_sha256": "ef05a673c30b703150dd55dc6949d3f0c99fdaeaa1b0513e836d484e18fc98a2",
+      "patch_size": 6707
     }
   ]
 }

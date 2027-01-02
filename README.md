@@ -7,7 +7,7 @@
 > - 部份作品含 **18+ / NSFW** 內容，請自行斟酌下載。
 > - **補丁類型說明**：本合集屬於 **`SC→TC` 校訂＋補翻**（在既有簡中翻譯基礎上全量繁轉、統一跨作詞表、去翻譯腔潤飾、撤除舊外掛 DLL、補翻漏譯章節與選單、並重繪系統 UI 與簡介卡為原版圓體風格）。
 > - 所有壓縮包皆採 **100% `.xdelta` 純二進位差分格式**並**隨附免裝 Python 之 Windows 一鍵安裝器**（`apply_patch.bat` ＋ `apply_patch.ps1` ＋ `xdelta3.exe`），解壓雙擊即可套用並支援一鍵還原。
-> - **啟動方式**：Circus 引擎 7 作（`dc2_pc`–`dc3_wy`）請使用 **Locale Emulator（`zh-CN`）** 啟動；`D.C.III R ~X-rated~`（Unity 版）可直接執行 `DC3.exe`（免 Locale Emulator）。
+> - **啟動方式**：`D.C.II P.C.`–`D.C.III P.P.`（5 作）請使用 **Locale Emulator（`zh-CN`）** 啟動；**`D.C.III D.D.`、`D.C.III W.Y.` 與 `D.C.III R` 皆可免 Locale Emulator 直接啟動**。
 > - **English Summary**: Unofficial Traditional Chinese (zh-TW) `xdelta3` binary-diff patches for 8 *Da Capo* (*D.C.II* / *D.C.III*) visual novels. Zero copyrighted game files, videos, artwork, or commercial fonts are distributed. Each release archive includes a Python-free Windows installer (`apply_patch.bat`).
 
 ---
@@ -60,9 +60,13 @@
    - `[2]` 僅驗證基底檔案 SHA256（唯讀測試，不寫入任何檔案）
    - `[3]` 還原上次套用前之原版備份
 4. **（僅限 Circus 7 作 `dc2_pc`–`dc3_wy`）**：
-   - 請自行安裝相容之 `MsyhCHT`（Microsoft YaHei CHT）字型（對話框預設 Bold 700，亦支援命令列參數 `--font-regular` 切換為 Regular 400）。
-   - 使用 **Locale Emulator（`zh-CN`）** 啟動修補後的主程式。
-   - `dc3_r`（Unity）無需安裝系統字型與 Locale Emulator，直接執行 `DC3.exe` 即可。
+   - 預設字型為 `MsyhCHT`（Microsoft YaHei CHT，Bold 700），亦可在遊戲內按 `F6` 改選任意系統繁中字型。
+   - `dc2_pc`–`dc3_pp` 請使用 **Locale Emulator（`zh-CN`）** 啟動；**`D.C.III D.D.`、`D.C.III W.Y.` 與 `D.C.III R` 皆可免 Locale Emulator 直接啟動**。
+
+### 遊戲內快捷鍵（QoL）
+- **7 款 Win32 作品（`dc2_pc`–`dc3_wy`）**：視窗標題列右鍵選單或快捷鍵 **`F5`**（切換僅快轉已讀／全文快轉）、**`F6`**（開啟字型選擇視窗）、**`F7`**（即時切換粗體／標準），設定存於 `*_tc.ini`（絕不動原存檔）。
+- **`D.C.III R ~X-rated~`（Unity）**：**`F10`**（切換僅快轉已讀／全文快轉）、**`F11`**（即時循環切換 4 套預烘焙繁中字型：`MsyhCHT` / `MS Gothic` / `Microsoft JhengHei` / `源泉圓體`）、**`F12`**（即時切換標準／粗體／加粗字重），設定存於 `dc3r_tc.ini`。
+- **免 LE 啟動**：`D.C.III D.D.`、`D.C.III W.Y.` 與 `D.C.III R` 皆可直接執行主程式（免 Locale Emulator）。
 
 ### 方法 B：命令列進階用法（PowerShell / Python 雙軌）
 ```powershell
@@ -87,20 +91,31 @@ python tools/apply_patch.py --game dc2_fl --game-dir "D:\Games\DC2FL" --restore
 
 | 作品 | 核心基底檔 | 基底 SHA256 | 補丁目標檔 | 預期輸出 SHA256 |
 | --- | --- | --- | --- | --- |
-| `dc2_pc` | `dc2pc-cn.EXE` (`1,200,128 B`) | `192fc488a1b944ff927d3489561d657ff2d0fd7e1572c82de6809e9815d39dc7` | 同左 (`1,200,128 B`) | `cbf837ea2eefeb02592c90d6f2e0894686e91a98fabe7b411a55f3bb1ca971f1` |
+| `dc2_pc` | `dc2pc-cn.EXE` (`1,200,128 B`) | `192fc488a1b944ff927d3489561d657ff2d0fd7e1572c82de6809e9815d39dc7` | 同左 (`1,216,512 B`) | `8d69853c15fc7660dd55acd53700cdc0b0729d120d0186d8c9d70fc1f2c6c5ed` |
 | `dc2_pc` | `AdvData/GRP/SYSTEM/logo.crx` | `0d059836c4f902de632a10b0c0dc28b048134f8235df288bca4289d2ebd731f0` | 同左 (`18,916 B`) | `505c899c9a00377458ff312781806210541a72091597be89e3588bd14ee887fb` |
-| `dc2_sc` | `DC2SC.exe` (`490,496 B`) | `dd59096cc7348ffe11778d7599eb005ed42f3cb557f7be7e16c44a02c531254b` | `dc2sc_CHS.exe` (`450,560 B`) | `2e014780fccb469db9b8e909387991d2009273cfa59dd196ca4a386373e7d146` |
-| `dc2_fl` | `DC2FL.exe` (`1,395,200 B`) | `3adf5db19bdc67cb8c90e666572ba53538462d8ef461a29dddaa46671f1867f2` | `DC2FL_chs.EXE` (`1,399,296 B`) | `0b3274ad62871087839c5f0ea756c62dfeba31353f42f81f1429f2b17649ca37` |
-| `dc2_dm` | `DC2DM.EXE` (`1,009,152 B`) | `c3de2a20a35e0c9f26882226f34a1aa965d1dd6b6bb65a12bbaabe70f6f60d7d` | `DC2DM_chs.EXE` (`1,013,248 B`) | `1fd174e61fab5c0f622ddee4f79a14baee195c3491f321759c5ec108976b7a89` |
-| `dc3_pp` | `DC3PP.exe` (`659,456 B`) | `f2621f02a1fe4b5321e41d8b9e0688b521c729d818d96e358d95e9d8e683197b` | `DC3PP_chs.EXE` (`663,552 B`) | `0ccc687702d2f5015a3bd1ec0d82006647a2bea7baaa97367968d3bcd2448578` |
-| `dc3_dd` | `DC3DD.EXE` (`809,472 B`) | `5bac3960fda5fb6aa229f411e1acc979b8f94583712946d150dc7029144448d8` | `DC3DD_chs.exe` (`813,568 B`) | `7b7f1e2fdc948a72809130235bf30b6d7e30d321867e0490f3c2c228cc81603c` |
-| `dc3_wy` | `DC3WY.exe` (`784,384 B`) | `a739d70e63ca9d3cd3221c556a793bda76535c3de1a171fef78efd347bb93782` | `DC3WY.exe` (`788,480 B`) | `618b1cd551c63ea03ace9b2c9ffb0cf48fef6c02d13ecbab6ea4c64287db1633` |
+| `dc2_sc` | `DC2SC.exe` (`490,496 B`) | `dd59096cc7348ffe11778d7599eb005ed42f3cb557f7be7e16c44a02c531254b` | `dc2sc_CHS.exe` (`466,944 B`) | `87d31cbc0068358b19bba084b8758bb4a28e40976cc536ca51a4b5cd0703ee5c` |
+| `dc2_fl` | `DC2FL.exe` (`1,395,200 B`) | `3adf5db19bdc67cb8c90e666572ba53538462d8ef461a29dddaa46671f1867f2` | `DC2FL_chs.EXE` (`1,415,680 B`) | `904d433d662d39bc08a8e437b8c1cdf46d478b940e2a6d6db7411d7ca9e20afd` |
+| `dc2_dm` | `DC2DM.EXE` (`1,009,152 B`) | `c3de2a20a35e0c9f26882226f34a1aa965d1dd6b6bb65a12bbaabe70f6f60d7d` | `DC2DM_chs.EXE` (`1,029,632 B`) | `0fa72254c5373a25240e633ec120ae1d9ce0383bf1c990c1f15d20807a3ace48` |
+| `dc3_pp` | `DC3PP.exe` (`659,456 B`) | `f2621f02a1fe4b5321e41d8b9e0688b521c729d818d96e358d95e9d8e683197b` | `DC3PP_chs.EXE` (`679,936 B`) | `a95af5114b1a728543b10d331daa47297af1796a02a2d54790cae1077fd75532` |
+| `dc3_dd` | `DC3DD.EXE` (`809,472 B`) | `5bac3960fda5fb6aa229f411e1acc979b8f94583712946d150dc7029144448d8` | `DC3DD_chs.exe` (`829,952 B`) | `70f611b09767038a502c3204c78bfe0956c441a929848659825ddd67073cec4e` |
+| `dc3_wy` | `DC3WY.exe` (`784,384 B`) | `a739d70e63ca9d3cd3221c556a793bda76535c3de1a171fef78efd347bb93782` | `DC3WY.exe` (`804,864 B`) | `c16d570da603d6def1d23d6ac75b4d81991c9a5a799f257c68f6af0c233dc38f` |
 | `dc3_r` | `DC3_Data/globalgamemanagers` | `8b0a36dcf3a656516897dfe2385d1facb5ea274e4b26b16e583cc45576946cd1` | 同左 (`41,508 B`) | `df52a76247faa3a0ebeaae9b092e1860c56462660bee736fdc0ee7d1ff9a7762` |
-| `dc3_r` | `DC3_Data/sharedassets0.assets` | `a2d1c315765cf263488d509502724d3ea3f15609a4889d75484fc8af50e5a9be` | 同左 (`17,054,860 B`) | `1c6a61b2d1107ee3549d683c5328fac37a7c9b7288d53f633f5e4acdf7f2dc69` |
-| `dc3_r` | `DC3_Data/Managed/Assembly-CSharp.dll` | `19bd91ed62f22e2c95dd3ffa944a9d97a76ef22a7b9e222503cfdc3225795c31` | 同左 (`257,536 B`) | `5d682e5ddfa24ea7bd48861993374f62b7eb3421bcd69905835fc8f5855b6275` |
+| `dc3_r` | `DC3_Data/sharedassets0.assets` | `a2d1c315765cf263488d509502724d3ea3f15609a4889d75484fc8af50e5a9be` | 同左 (`42,629,476 B`) | `13af00ef80cf53a108415b245a6014f58d221a4b4bf292356422db276580eea6` |
+| `dc3_r` | `DC3_Data/Managed/Assembly-CSharp.dll` | `19bd91ed62f22e2c95dd3ffa944a9d97a76ef22a7b9e222503cfdc3225795c31` | 同左 (`265,728 B`) | `94a4698717c73dcc0580e476fcff1ee8e486d45cf0d92e36b49ed59b5df76a56` |
 | `dc3_r` | `DC3_Data/StreamingAssets/bg1` | `ca405546071387ae6fc1253fb450a7ac57bd842d5349a68b373752b3b5ce7937` | 同左 (`7,381,217 B`) | `ca295a4e3a03272f719c0700b1590b45edb849bbd8961bda27a960fdf31e863a` |
 | `dc3_r` | `DC3_Data/StreamingAssets/script0` | `202a0118320a1482de084790f611c394ea29b92323272552971a4effe68b9f6d` | 同左 (`7,094,159 B`) | `dd286db7ed711db15ba33cef2e92d23b5b80aeb5277b7d356ee54c972511cb88` |
 | `dc3_r` | `DC3_Data/StreamingAssets/system0` | `f0ae1e3f67faf9dcf7e96b240df15dd7b5a6d40d4743cc7a5aa2a6847e740f91` | 同左 (`173,087,395 B`) | `f719035854568e66a1794c5f7e90741c1440d36fc485a5e69b69c896858bcaf4` |
+
+| 補丁壓縮包 | 大小 | 壓縮包 SHA256 |
+| --- | :---: | --- |
+| `dc2_pc_zhtw_v1.0.zip` | `7.37 MiB` | `bd87b14a60c3b173f2b3f3665802beca7a9445fdf4e8d8d067729f0e7df80594` |
+| `dc2_sc_zhtw_v1.0.zip` | `7.89 MiB` | `ca09b4125ce8371ba10944b4ee7f60dec6754548321547d0eafebcd0f19072b0` |
+| `dc2_fl_zhtw_v1.0.zip` | `14.39 MiB` | `723de8ccba1976f62cf60571844825c6bccfb307d9bd39b8459fe105133642c0` |
+| `dc2_dm_zhtw_v1.0.zip` | `3.25 MiB` | `e10e2fdb7c821fbbbf9d78c903700740e2ab78e6881c6ea68d368b85358efc14` |
+| `dc3_pp_zhtw_v1.0.zip` | `11.11 MiB` | `d9812289dbfea4b4e12d842534fb981b81eb8bbfba2979eb8bf8515e95125bb2` |
+| `dc3_dd_zhtw_v1.0.zip` | `11.41 MiB` | `7c18f25879e990dbfed8c85f88c68b4596cbfdcec851be580e43fae02a08138b` |
+| `dc3_wy_zhtw_v1.0.zip` | `13.69 MiB` | `39ca225273a73665e87edbd7744ab223f0b8076687a1a8d6fe3ecf0a029f9fca` |
+| `dc3_r_zhtw_v1.0.zip` | `96.89 MiB` | `869d3d62ca21bf9c196d695529c89572c48f934c5731d446a262e60b86f2a740` |
 
 </details>
 

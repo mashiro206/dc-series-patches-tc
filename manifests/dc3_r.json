@@ -6,16 +6,16 @@
   "engine": "Unity 5.5.0f3 / UTF-8 CircusScr1.0 (1024x576)",
   "base_edition": "MangaGamer Unity 5.5.0f3 + 2023 CN Patch (DC3R cn)",
   "launch_note": "Launch DC3.exe directly (no Locale Emulator required).",
-  "font_requirement": "No system font required (4096x4096 MsyhCHT Bold SDF atlas is patched into sharedassets0.assets via xdelta3).",
+  "font_requirement": "No system font required (4 pre-baked zh-TW SDF atlases: MsyhCHT / MS Gothic / Microsoft JhengHei / GenSenRounded2 TW are patched into sharedassets0.assets via xdelta3).",
   "excluded_note": "StreamingAssets/subtitles and all original media/movies remain untouched.",
-  "generated_at": "2026-12-29T14:17:47.089599+00:00",
+  "generated_at": "2027-01-02T01:34:29.261306+00:00",
   "stats": {
     "total_entries": 6,
     "xdelta_count": 6,
     "keep_source_count": 0,
     "direct_copy_count": 0,
-    "raw_target_bytes": 204916675,
-    "total_delta_bytes": 94077304
+    "raw_target_bytes": 230499483,
+    "total_delta_bytes": 101391984
   },
   "legacy_files_to_remove_if_present": [],
   "entries": [
@@ -37,11 +37,11 @@
       "source_sha256": "19bd91ed62f22e2c95dd3ffa944a9d97a76ef22a7b9e222503cfdc3225795c31",
       "source_size": 257536,
       "target_path": "DC3_Data/Managed/Assembly-CSharp.dll",
-      "target_sha256": "5d682e5ddfa24ea7bd48861993374f62b7eb3421bcd69905835fc8f5855b6275",
-      "target_size": 257536,
+      "target_sha256": "94a4698717c73dcc0580e476fcff1ee8e486d45cf0d92e36b49ed59b5df76a56",
+      "target_size": 265728,
       "patch_file": "deltas/DC3_Data/Managed/Assembly-CSharp.dll.xdelta",
-      "patch_sha256": "90d1bade796e35dcad21eb7b9fcad1a3c425f542a6aa00ef4444bdbe7d431ec0",
-      "patch_size": 4058
+      "patch_sha256": "bd7df063dabbbaae8c4c1d333d9679f07616cc9b8fecb3a8fa9fd846a371a6cc",
+      "patch_size": 65380
     },
     {
       "action": "xdelta",
@@ -49,11 +49,11 @@
       "source_sha256": "a2d1c315765cf263488d509502724d3ea3f15609a4889d75484fc8af50e5a9be",
       "source_size": 17034444,
       "target_path": "DC3_Data/sharedassets0.assets",
-      "target_sha256": "1c6a61b2d1107ee3549d683c5328fac37a7c9b7288d53f633f5e4acdf7f2dc69",
-      "target_size": 17054860,
+      "target_sha256": "13af00ef80cf53a108415b245a6014f58d221a4b4bf292356422db276580eea6",
+      "target_size": 42629476,
       "patch_file": "deltas/DC3_Data/sharedassets0.assets.xdelta",
-      "patch_sha256": "1bc450fdb195b95d69830034687442b363255cbcca681973e203bbe1b577239f",
-      "patch_size": 3850778
+      "patch_sha256": "34528163ec5eed7a50b384c71b54d91600a67aaebc034996a4469d713a9ae77b",
+      "patch_size": 11104136
     },
     {
       "action": "xdelta",

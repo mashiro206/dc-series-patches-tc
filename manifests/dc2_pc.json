@@ -8,14 +8,14 @@
   "launch_note": "Launch dc2pc-cn.EXE via Locale Emulator (zh-CN).",
   "font_requirement": "Install a compatible MsyhCHT font (Bold 700 default; supports --font-regular). No commercial font is bundled.",
   "excluded_note": "Original OP movies (dc2fst/dc2ind/dc2mdl.mpg), VOICE.DAT/VOICE2.DAT, and SaveData remain untouched.",
-  "generated_at": "2026-12-31T12:42:21.861845+00:00",
+  "generated_at": "2027-01-02T01:33:13.599189+00:00",
   "stats": {
     "total_entries": 1585,
     "xdelta_count": 1470,
     "keep_source_count": 115,
     "direct_copy_count": 0,
-    "raw_target_bytes": 29061555,
-    "total_delta_bytes": 7122157
+    "raw_target_bytes": 29077923,
+    "total_delta_bytes": 7125295
   },
   "legacy_files_to_remove_if_present": [],
   "entries": [
@@ -1315,10 +1315,10 @@
       "source_sha256": "5142e0e98cc4b678d6fd7dd8b094491530d755348bd40fa7b992387ca8f26560",
       "source_size": 2375,
       "target_path": "AdvData/MES/fst_1216_b11_cmn.mes",
-      "target_sha256": "68298417731d1a7760ca00ba501708d14fcb2b64eebb162db640a0ee81f4b6e4",
+      "target_sha256": "358495f0d75dd869f73cee95dbb9a5cb6c86bbfcb927e896c562ab8318919578",
       "target_size": 2375,
       "patch_file": "deltas/AdvData/MES/fst_1216_b11_cmn.mes.xdelta",
-      "patch_sha256": "cd5614a4130f6424d587b6d4b629828d76da32582e6c853f6fbace08cd9d10f0",
+      "patch_sha256": "56fb1aaade8a86839099b2531ea06d86e029f797c733fcf8e7a31d668efc4379",
       "patch_size": 765
     },
     {
@@ -1327,10 +1327,10 @@
       "source_sha256": "788cd53a7f9b8cd41bc6b754bbf9f26daa58ffaefa6ab5232b76414d8d916cea",
       "source_size": 1415,
       "target_path": "AdvData/MES/fst_1216_b12_cmn.mes",
-      "target_sha256": "1e245a91cab821af1a75d2678a1218fc535909247200e5f72ac122fba190c41a",
+      "target_sha256": "61632e536792654da4de5b270336779f25c486f953d8d07f616ab1d660550389",
       "target_size": 1415,
       "patch_file": "deltas/AdvData/MES/fst_1216_b12_cmn.mes.xdelta",
-      "patch_sha256": "acec3c0bafd7cc49707123cda89b80ed4f365414b5978effece38db01cb11590",
+      "patch_sha256": "e76a5c3965738221a455fc4cfd4b0e008b379fc4c581c5945e3f205beb517a4b",
       "patch_size": 549
     },
     {
@@ -1963,10 +1963,10 @@
       "source_sha256": "71932a83e2219b962db7f10233e61c6127dab5d022f4423c9065b8280b392897",
       "source_size": 5250,
       "target_path": "AdvData/MES/fst_1218_c1_cm2.mes",
-      "target_sha256": "4fa096785499998907158eb63eed0c929b89137a3aa11d03b84a1842097d18bc",
+      "target_sha256": "53e350d83b4406ec0c8913cccaa78e0fedc797a1648466849ed302c7e813bef8",
       "target_size": 5250,
       "patch_file": "deltas/AdvData/MES/fst_1218_c1_cm2.mes.xdelta",
-      "patch_sha256": "2c09d2ec8e85c42c6c2c9f317f8fcf927ed5cd84ae4b83688bb2a247589d53e3",
+      "patch_sha256": "843726f1808949841c52cdab991e6891d676747c33dcd495b52fbce19cd0c8e7",
       "patch_size": 1543
     },
     {
@@ -2275,11 +2275,11 @@
       "source_sha256": "9a8daae0bb6ba29c4ec6c4f8eca1fc67a51fccc983d756610c5bba65761a1740",
       "source_size": 3291,
       "target_path": "AdvData/MES/fst_1218_d1_nnk.mes",
-      "target_sha256": "ece497a30d7ec07623fbdac79a6fb3a8338c0e439651d9b74869ce87db9cd8a8",
-      "target_size": 3291,
+      "target_sha256": "1c21ce50a1b19275c9a581d3ce50d9184b1485a9975b1ae4d5907c30a7b18200",
+      "target_size": 3289,
       "patch_file": "deltas/AdvData/MES/fst_1218_d1_nnk.mes.xdelta",
-      "patch_sha256": "6ec36952250f41eb892a16f735f219a40def7f834c0976ee0d02b5469a861914",
-      "patch_size": 1033
+      "patch_sha256": "6147b9ef23c5d6a8f2ba60c1f38899065176a6b8e21ee1275634c5405bd3456e",
+      "patch_size": 1108
     },
     {
       "action": "xdelta",
@@ -3439,11 +3439,11 @@
       "source_sha256": "71dbb3d6246add383a956063d4039a74d94fea936aa92b864080e1d32489cb6c",
       "source_size": 41463,
       "target_path": "AdvData/MES/fst_1220_a1_nnk.mes",
-      "target_sha256": "e0ac1cbcfe6a5aa132b57a0d3e3dc3e2e5bc4d83b52afbd4571f219b593d86d9",
-      "target_size": 41463,
+      "target_sha256": "831e78bccd6b3c4b55a73e9715ab519794b375ec57c4d256def89cea03029365",
+      "target_size": 41465,
       "patch_file": "deltas/AdvData/MES/fst_1220_a1_nnk.mes.xdelta",
-      "patch_sha256": "6cf57fe6e66e96f5c1a871235fe14db8847854810e98d614822d0e1d613e9327",
-      "patch_size": 2037
+      "patch_sha256": "b4cb4771b7115dd32131a666793a42c81ac1ab2c53f9e0d98e59e8b0b6a96292",
+      "patch_size": 2090
     },
     {
       "action": "xdelta",
@@ -3883,11 +3883,11 @@
       "source_sha256": "993d4f4e1a37cb672522a545010c066132dba58f258048a9547101b5671c1893",
       "source_size": 11054,
       "target_path": "AdvData/MES/fst_1220_c1_nnk.mes",
-      "target_sha256": "8f0522363cbbf90908827caa649587955e3999b049bf2c811c6acb75b4de8522",
+      "target_sha256": "6726e738df9c706dea191b5bcd17fb1acb657b390eb5d82ea91953ad1f8c77b7",
       "target_size": 11054,
       "patch_file": "deltas/AdvData/MES/fst_1220_c1_nnk.mes.xdelta",
-      "patch_sha256": "11de01243b6964f1a2047ad0328b3977b17218f7e7be487fb8bf2cf92523eb5b",
-      "patch_size": 2456
+      "patch_sha256": "454be388087f209eb744165ecfd789399ec2ddf891435bf028854e278341560c",
+      "patch_size": 2467
     },
     {
       "action": "xdelta",
@@ -4255,11 +4255,11 @@
       "source_sha256": "5fcdd6f5f1509f146e1e3dfdd7f2321dd454c360f27007885c26144504c7342c",
       "source_size": 7750,
       "target_path": "AdvData/MES/fst_1220_e1_nnk1.mes",
-      "target_sha256": "05494b83bdd1c9570aa63e17c7cb8c18eb2df691076e57edf396655859092f59",
-      "target_size": 7750,
+      "target_sha256": "0fc465c6281355d35a9cbbd3c9435916b990ddd1ff48e7b6565469fb69bad501",
+      "target_size": 7748,
       "patch_file": "deltas/AdvData/MES/fst_1220_e1_nnk1.mes.xdelta",
-      "patch_sha256": "b54fc8811aa6704d8d270a0f20317c98a39a9485a35fdd0ab62bbba9afeafe42",
-      "patch_size": 1819
+      "patch_sha256": "ac7f4e739aa8dd91652f7fcaaf2132754e6c300624776f594341ccad698f73d7",
+      "patch_size": 1982
     },
     {
       "action": "xdelta",
@@ -4267,11 +4267,11 @@
       "source_sha256": "1d2639dcba423ee4ef0c691e565542ceafe04632e42af6a1308e81f37a3cec55",
       "source_size": 8275,
       "target_path": "AdvData/MES/fst_1220_e1_nnk2.mes",
-      "target_sha256": "da2336c5db34d592795ce53710c91caca4ae0729a53bb2bb52f89f210905c689",
-      "target_size": 8278,
+      "target_sha256": "31d41a4442452f5151fab8ae70a5a22ac24fcbcedb7838ce2615b038ba99d935",
+      "target_size": 8276,
       "patch_file": "deltas/AdvData/MES/fst_1220_e1_nnk2.mes.xdelta",
-      "patch_sha256": "419c3da63d1ad483513882eef61ea4a3e5a80d9f2dd1911f4f12b8e42f1a86e8",
-      "patch_size": 2019
+      "patch_sha256": "db8294ec86ed735eac6ddb0de80cca0bd828a4978862014a20b813a62be94e1b",
+      "patch_size": 2051
     },
     {
       "action": "xdelta",
@@ -4483,11 +4483,11 @@
       "source_sha256": "d6559e9087af250edd42d76a280aff763571b5f8062b9793fa2a6986b844f341",
       "source_size": 37198,
       "target_path": "AdvData/MES/fst_1221_a1_nnk.mes",
-      "target_sha256": "6af8c9cf3a86901e2e9cb1fe98aa5221527cc9476e0876e9179be305468edc05",
-      "target_size": 37198,
+      "target_sha256": "d1bcc8d55dc42d97b23f7c5153c370816166215b75e51dbf819804757cfb484c",
+      "target_size": 37186,
       "patch_file": "deltas/AdvData/MES/fst_1221_a1_nnk.mes.xdelta",
-      "patch_sha256": "925709e30d2ea8d95962bde9e80fd85bc3167a0d76f9d1453df4a5e481f94af5",
-      "patch_size": 1401
+      "patch_sha256": "7ad36f8ea3e7940ee9a9a70b76dc460328da9a8882ace74d3d50882decadcd6f",
+      "patch_size": 1488
     },
     {
       "action": "xdelta",
@@ -17203,10 +17203,10 @@
       "source_sha256": "57825ffc7dff5d2d1ccf3559c01312d49c8dd9ef6e20a781baad553ad89b0e24",
       "source_size": 7201,
       "target_path": "AdvData/MES/mdl_1231_b1_cm2.mes",
-      "target_sha256": "f72a6d6fa2846ae0ffcc3617f96feaeb6873ba95b217dd0a7501496ae069197f",
+      "target_sha256": "aa4785146727322f405af6809c9e25b4da06de60e6a3e070ca40a77f451fb754",
       "target_size": 7207,
       "patch_file": "deltas/AdvData/MES/mdl_1231_b1_cm2.mes.xdelta",
-      "patch_sha256": "c90252b11069249820117a596c19667f921334b4ad256fac4e32cadb84e34c55",
+      "patch_sha256": "82a3fc8b409fc64d97a13d695d412b5a738eccb56ad9c8b995b72def32cee31e",
       "patch_size": 1692
     },
     {
@@ -18688,11 +18688,11 @@
       "source_sha256": "192fc488a1b944ff927d3489561d657ff2d0fd7e1572c82de6809e9815d39dc7",
       "source_size": 1200128,
       "target_path": "dc2pc-cn.EXE",
-      "target_sha256": "cbf837ea2eefeb02592c90d6f2e0894686e91a98fabe7b411a55f3bb1ca971f1",
-      "target_size": 1200128,
+      "target_sha256": "8d69853c15fc7660dd55acd53700cdc0b0729d120d0186d8c9d70fc1f2c6c5ed",
+      "target_size": 1216512,
       "patch_file": "deltas/dc2pc-cn.EXE.xdelta",
-      "patch_sha256": "a50d6d287d24a3f76c00328c6034ad818971f3340d15a5a39668a5408bee6e89",
-      "patch_size": 13091
+      "patch_sha256": "b327f2d0ec7d9ff880722bfb945dd11e484675e391db68e14022c0f06e7eb6c2",
+      "patch_size": 15808
     }
   ]
 }

@@ -8,14 +8,14 @@
   "launch_note": "Run dc2sc_CHS.exe via Locale Emulator (zh-CN).",
   "font_requirement": "Install MsyhCHT (Microsoft YaHei CHT) — Bold 700 default; supports --font-regular.",
   "excluded_note": "All original JP movies/audio untouched (0 .mpg in patch).",
-  "generated_at": "2026-12-29T14:16:12.895543+00:00",
+  "generated_at": "2027-01-02T01:33:36.648607+00:00",
   "stats": {
     "total_entries": 433,
     "xdelta_count": 419,
     "keep_source_count": 14,
     "direct_copy_count": 0,
-    "raw_target_bytes": 11357991,
-    "total_delta_bytes": 7977451
+    "raw_target_bytes": 11374375,
+    "total_delta_bytes": 7974960
   },
   "legacy_files_to_remove_if_present": [],
   "entries": [
@@ -5167,11 +5167,11 @@
       "source_sha256": "dd59096cc7348ffe11778d7599eb005ed42f3cb557f7be7e16c44a02c531254b",
       "source_size": 490496,
       "target_path": "dc2sc_CHS.exe",
-      "target_sha256": "2e014780fccb469db9b8e909387991d2009273cfa59dd196ca4a386373e7d146",
-      "target_size": 450560,
+      "target_sha256": "87d31cbc0068358b19bba084b8758bb4a28e40976cc536ca51a4b5cd0703ee5c",
+      "target_size": 466944,
       "patch_file": "deltas/dc2sc_CHS.exe.xdelta",
-      "patch_sha256": "6ed4247803d9c37db9252b8829b3a6c4e8e7b7de1c1ca3b8c741479661026c57",
-      "patch_size": 122349
+      "patch_sha256": "c55145cdd35f7624596f438802e6820d674448b8daa1c4047c8c473bb08a294d",
+      "patch_size": 119858
     }
   ]
 }

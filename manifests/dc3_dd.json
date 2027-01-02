@@ -5,17 +5,17 @@
   "version": "1.0.0",
   "engine": "Circus D3D9 / MES v5 (1024x576)",
   "base_edition": "Clean JP Release (DC3DD jp)",
-  "launch_note": "Run DC3DD_chs.exe via Locale Emulator (zh-CN).",
+  "launch_note": "Launch DC3DD_chs.exe directly (no Locale Emulator required).",
   "font_requirement": "Install MsyhCHT (Microsoft YaHei CHT) — Bold 700 default; supports --font-regular.",
   "excluded_note": "2 JP OP .mpg videos remain untouched in base game (excluded from patch).",
-  "generated_at": "2026-12-29T14:16:30.501640+00:00",
+  "generated_at": "2027-01-02T01:34:01.435597+00:00",
   "stats": {
     "total_entries": 241,
     "xdelta_count": 221,
     "keep_source_count": 20,
     "direct_copy_count": 0,
-    "raw_target_bytes": 15954128,
-    "total_delta_bytes": 11723639
+    "raw_target_bytes": 15970512,
+    "total_delta_bytes": 11725699
   },
   "legacy_files_to_remove_if_present": [
     "winmm.dll",
@@ -2851,11 +2851,11 @@
       "source_sha256": "5bac3960fda5fb6aa229f411e1acc979b8f94583712946d150dc7029144448d8",
       "source_size": 809472,
       "target_path": "DC3DD_chs.exe",
-      "target_sha256": "7b7f1e2fdc948a72809130235bf30b6d7e30d321867e0490f3c2c228cc81603c",
-      "target_size": 813568,
+      "target_sha256": "70f611b09767038a502c3204c78bfe0956c441a929848659825ddd67073cec4e",
+      "target_size": 829952,
       "patch_file": "deltas/DC3DD_chs.exe.xdelta",
-      "patch_sha256": "070558beadae39ea54d1267181c88c32c8f99bd6d7db9c977837ac5617d39940",
-      "patch_size": 5243
+      "patch_sha256": "7814c94d168f4d292fac369c040c5d13846904fc919ec5d32ade70f9f7a5883d",
+      "patch_size": 7303
     }
   ]
 }
